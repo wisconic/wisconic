@@ -1,12 +1,12 @@
-import { defineCollection, defineConfig } from '@content-collections/core'
-import { z } from 'zod'
+import { defineCollection, defineConfig } from "@content-collections/core";
+import { z } from "zod";
 
-const postTag = z.enum(['underconstruction', 'slop'])
+const postTag = z.enum(["underconstruction", "slop"]);
 
 const pages = defineCollection({
-  name: 'pages',
-  directory: 'content/pages',
-  include: '**/*.md',
+  name: "pages",
+  directory: "content/pages",
+  include: "**/*.md",
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -16,12 +16,12 @@ const pages = defineCollection({
     ...document,
     slug: document._meta.path,
   }),
-})
+});
 
 const posts = defineCollection({
-  name: 'posts',
-  directory: 'content/blog',
-  include: '**/*.md',
+  name: "posts",
+  directory: "content/blog",
+  include: "**/*.md",
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -33,8 +33,8 @@ const posts = defineCollection({
     ...document,
     slug: document._meta.path,
   }),
-})
+});
 
 export default defineConfig({
   content: [pages, posts],
-})
+});

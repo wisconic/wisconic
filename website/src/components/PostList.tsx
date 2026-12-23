@@ -1,17 +1,17 @@
-import { Link } from '@tanstack/react-router'
-import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
-import { Empty, EmptyHeader, EmptyTitle } from '@/components/ui/empty'
-import { TagBadge } from '#/components/TagBadge'
-import { formatShortDate } from '#/lib/content'
-import type { PostTag } from '#/lib/tags'
+import { Link } from "@tanstack/react-router";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
+import { TagBadge } from "#/components/TagBadge";
+import { formatShortDate } from "#/lib/content";
+import type { PostTag } from "#/lib/tags";
 
 type PostListItem = {
-  slug: string
-  title: string
-  description: string
-  published: string
-  tags: Array<PostTag>
-}
+  slug: string;
+  title: string;
+  description: string;
+  published: string;
+  tags: Array<PostTag>;
+};
 
 export function PostList({ posts }: { posts: Array<PostListItem> }) {
   if (posts.length === 0) {
@@ -21,7 +21,7 @@ export function PostList({ posts }: { posts: Array<PostListItem> }) {
           <EmptyTitle>No posts yet.</EmptyTitle>
         </EmptyHeader>
       </Empty>
-    )
+    );
   }
 
   return (
@@ -55,5 +55,5 @@ export function PostList({ posts }: { posts: Array<PostListItem> }) {
         </li>
       ))}
     </ul>
-  )
+  );
 }

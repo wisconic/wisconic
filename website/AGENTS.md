@@ -157,9 +157,10 @@ npm run test:e2e
 npm run build
 ```
 
-- `npm run check` formats, lints, and typechecks. Match the `fmt` block: single quotes, no semicolons, 2-space indent, print width 100.
+- `npm run check` formats, lints, and typechecks. Style follows Vite+/Oxfmt defaults, with `semi: true`.
 - Unit tests live next to source as `*.test.ts` and import from `vite-plus/test`.
 - Component tests live next to source as `*.browser.test.tsx` and run in Chromium through Vitest Browser Mode.
-- Playwright e2e stays in `e2e/` and covers the built site, redirects, and `PREVIEW_URL`.
+- Keep test fixtures generic. Do not copy current post titles, slugs, or page copy into unit or component tests.
+- Playwright e2e stays in `e2e/` and covers the built site, redirects, and `PREVIEW_URL`. Prefer routes, roles, and counts over current content strings.
 - Leave `AGENTS.md` and `src/routeTree.gen.ts` unformatted. Intent owns the generated skill block.
 

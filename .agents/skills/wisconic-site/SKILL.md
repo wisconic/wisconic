@@ -55,7 +55,8 @@ npm run test:e2e
 - `npm run check` is the format, lint, and typecheck gate.
 - `npm run test` runs Vitest unit tests and Chromium component tests.
 - `npm run test:e2e` runs Playwright against the preview build.
-- Format style: single quotes, no semicolons, 2-space indent, print width 100.
+- Format style follows Vite+/Oxfmt defaults, with `semi: true`.
+- Keep unit and component fixtures generic. E2e should assert routes and behavior, not current post copy.
 - CI runs those four commands on Node 26 after installing Chromium.
 
 Set `PREVIEW_URL` to run the same Playwright checks against a Vercel preview or production URL.

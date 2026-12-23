@@ -31,7 +31,7 @@ npm run test:e2e
 
 `PREVIEW_URL=https://example.vercel.app npm run test:e2e` runs the same Playwright checks against a deployed preview.
 
-Format style is single quotes, no semicolons, 2-space indent, and print width 100.
+Format style follows Vite+/Oxfmt defaults, with semicolons on.
 
 ## Intent
 

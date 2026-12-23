@@ -1,5 +1,5 @@
-import { Separator } from '@/components/ui/separator'
-import { SITE_TITLE } from '#/lib/site'
+import { Separator } from "@/components/ui/separator";
+import { SITE_TITLE } from "#/lib/site";
 
 export function Footer() {
   return (
@@ -19,5 +19,5 @@ export function Footer() {
         </p>
       </div>
     </footer>
-  )
+  );
 }

@@ -1,16 +1,16 @@
-import { createFileRoute, stripSearchParams } from '@tanstack/react-router'
-import { Empty, EmptyHeader, EmptyTitle } from '@/components/ui/empty'
-import { BlogFilters } from '#/components/BlogFilters'
-import { BlogSort } from '#/components/BlogSort'
-import { Page } from '#/components/Page'
-import { PostList } from '#/components/PostList'
-import { getPosts } from '#/lib/content'
-import { blogSearchDefaults, blogSearchSchema } from '#/lib/search'
-import { pageHead } from '#/lib/seo'
-import { SITE_DESCRIPTION } from '#/lib/site'
-import { getTag } from '#/lib/tags'
+import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
+import { Empty, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
+import { BlogFilters } from "#/components/BlogFilters";
+import { BlogSort } from "#/components/BlogSort";
+import { Page } from "#/components/Page";
+import { PostList } from "#/components/PostList";
+import { getPosts } from "#/lib/content";
+import { blogSearchDefaults, blogSearchSchema } from "#/lib/search";
+import { pageHead } from "#/lib/seo";
+import { SITE_DESCRIPTION } from "#/lib/site";
+import { getTag } from "#/lib/tags";
 
-export const Route = createFileRoute('/blog/')({
+export const Route = createFileRoute("/blog/")({
   validateSearch: blogSearchSchema,
   search: {
     middlewares: [stripSearchParams(blogSearchDefaults)],
@@ -18,19 +18,19 @@ export const Route = createFileRoute('/blog/')({
   loaderDeps: ({ search }) => ({ tag: search.tag, sort: search.sort }),
   loader: ({ deps }) => getPosts(deps.tag, deps.sort),
   head: ({ match }) => {
-    const tag = match.search.tag
+    const tag = match.search.tag;
     return pageHead({
-      title: tag ? `Blog · ${getTag(tag)?.label ?? tag}` : 'Blog',
+      title: tag ? `Blog · ${getTag(tag)?.label ?? tag}` : "Blog",
       description: SITE_DESCRIPTION,
-      path: tag ? `/blog?tag=${tag}` : '/blog',
-    })
+      path: tag ? `/blog?tag=${tag}` : "/blog",
+    });
   },
   component: BlogIndex,
-})
+});
 
 function BlogIndex() {
-  const { tag } = Route.useSearch()
-  const posts = Route.useLoaderData()
+  const { tag } = Route.useSearch();
+  const posts = Route.useLoaderData();
 
   return (
     <Page>
@@ -49,5 +49,5 @@ function BlogIndex() {
         <PostList posts={posts} />
       )}
     </Page>
-  )
+  );
 }

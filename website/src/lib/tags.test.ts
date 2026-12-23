@@ -1,14 +1,14 @@
-import { describe, expect, it } from 'vite-plus/test'
-import { getTag, isPostTag, POST_TAGS } from './tags'
+import { describe, expect, it } from "vite-plus/test";
+import { getTag, isPostTag, POST_TAGS } from "./tags";
 
-describe('post tags', () => {
-  it('recognizes the published tag ids', () => {
-    expect(POST_TAGS.map((tag) => tag.id)).toEqual(['underconstruction', 'slop'])
-    expect(isPostTag('slop')).toBe(true)
-    expect(isPostTag('finished')).toBe(false)
-  })
+describe("post tags", () => {
+  it("accepts every published tag id and rejects unknown values", () => {
+    for (const tag of POST_TAGS) {
+      expect(isPostTag(tag.id)).toBe(true);
+      expect(getTag(tag.id)).toEqual(tag);
+    }
 
-  it('returns metadata for a known tag', () => {
-    expect(getTag('underconstruction')?.label).toBe('under construction')
-  })
-})
+    expect(isPostTag("not-a-tag")).toBe(false);
+    expect(isPostTag(undefined)).toBe(false);
+  });
+});

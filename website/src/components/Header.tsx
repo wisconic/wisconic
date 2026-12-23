@@ -1,7 +1,7 @@
-import { Link, useRouterState } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
-import { Button } from '@/components/ui/button'
-import { Separator } from '@/components/ui/separator'
+import { Link, useRouterState } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import {
   Sheet,
   SheetContent,
@@ -9,21 +9,21 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from '@/components/ui/sheet'
-import { cn } from '@/lib/utils'
-import { SITE_TITLE } from '#/lib/site'
+} from "@/components/ui/sheet";
+import { cn } from "@/lib/utils";
+import { SITE_TITLE } from "#/lib/site";
 
 const navLinkClass =
-  'text-sm text-muted-foreground no-underline transition-colors hover:text-foreground'
+  "text-sm text-muted-foreground no-underline transition-colors hover:text-foreground";
 
 function NavLinks({ className, onNavigate }: { className?: string; onNavigate?: () => void }) {
   return (
-    <div className={cn('flex gap-4', className)}>
+    <div className={cn("flex gap-4", className)}>
       <Link
         to="/"
         className={navLinkClass}
         activeOptions={{ exact: true }}
-        activeProps={{ className: cn(navLinkClass, 'text-foreground') }}
+        activeProps={{ className: cn(navLinkClass, "text-foreground") }}
         onClick={onNavigate}
       >
         Home
@@ -31,31 +31,31 @@ function NavLinks({ className, onNavigate }: { className?: string; onNavigate?: 
       <Link
         to="/about"
         className={navLinkClass}
-        activeProps={{ className: cn(navLinkClass, 'text-foreground') }}
+        activeProps={{ className: cn(navLinkClass, "text-foreground") }}
         onClick={onNavigate}
       >
         About
       </Link>
       <Link
         to="/blog"
-        search={{ tag: undefined, sort: 'newest' }}
+        search={{ tag: undefined, sort: "newest" }}
         className={navLinkClass}
-        activeProps={{ className: cn(navLinkClass, 'text-foreground') }}
+        activeProps={{ className: cn(navLinkClass, "text-foreground") }}
         onClick={onNavigate}
       >
         Blog
       </Link>
     </div>
-  )
+  );
 }
 
 export function Header() {
-  const pathname = useRouterState({ select: (state) => state.location.pathname })
-  const [menuOpen, setMenuOpen] = useState(false)
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    setMenuOpen(false)
-  }, [pathname])
+    setMenuOpen(false);
+  }, [pathname]);
 
   return (
     <header>
@@ -87,5 +87,5 @@ export function Header() {
       </div>
       <Separator />
     </header>
-  )
+  );
 }
