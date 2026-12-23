@@ -53,11 +53,11 @@ function BlogPost() {
           {post.title}
         </h1>
         {post.tags.length > 0 ? (
-          <p className="tag-row mb-5">
+          <div className="mb-5 flex flex-wrap gap-2">
             {post.tags.map((tag) => (
               <TagBadge key={tag} tag={tag} />
             ))}
-          </p>
+          </div>
         ) : null}
         <Markdown content={post.content} />
       </article>

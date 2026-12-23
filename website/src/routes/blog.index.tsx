@@ -45,7 +45,7 @@ function BlogIndex() {
           ? activeTag.blurb
           : 'Loose notes. Some of them might even be finished.'}
       </p>
-      <p className="tag-row mb-5">
+      <div className="mb-5 flex flex-wrap gap-2">
         <Badge
           variant={tag ? 'outline' : 'default'}
           render={
@@ -62,7 +62,7 @@ function BlogIndex() {
         {POST_TAGS.map((item) => (
           <TagBadge key={item.id} tag={item.id} active={tag === item.id} />
         ))}
-      </p>
+      </div>
       <div className="mt-6 sm:mt-8">
         {posts.length === 0 && tag ? (
           <Empty className="items-start p-0 text-left">

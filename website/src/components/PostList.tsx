@@ -46,16 +46,16 @@ export function PostList({
   }
 
   return (
-    <ul className="m-0 flex list-none flex-col gap-3 p-0 sm:gap-4">
+    <ul className="m-0 flex list-none flex-col gap-3 p-0">
       {posts.map((post) => (
         <li key={post.slug}>
-          <Card className="post-card">
+          <Card>
             <CardHeader>
               <CardTitle>
                 <Link
                   to="/blog/$slug"
                   params={{ slug: post.slug }}
-                  className="post-card-link text-foreground no-underline"
+                  className="text-foreground no-underline hover:underline"
                 >
                   {post.title}
                 </Link>
@@ -64,11 +64,11 @@ export function PostList({
             </CardHeader>
             {showTags && post.tags.length > 0 ? (
               <CardContent>
-                <p className="tag-row post-card-tags m-0">
+                <div className="flex flex-wrap gap-2">
                   {post.tags.map((tag) => (
                     <TagBadge key={tag} tag={tag} />
                   ))}
-                </p>
+                </div>
               </CardContent>
             ) : null}
             <CardFooter>

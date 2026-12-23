@@ -1,4 +1,4 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 import { Page } from '#/components/Page'
 import { PostList } from '#/components/PostList'
 import { TagBadge } from '#/components/TagBadge'
@@ -30,21 +30,14 @@ function Home() {
         {SITE_TITLE}
       </h1>
       <p className="m-0 text-base text-muted-foreground sm:text-lg">{SITE_TAGLINE}</p>
-      <p className="mt-3 mb-0">
-        <Link to="/about">About</Link>
-        {' · '}
-        <Link to="/blog" search={{ tag: undefined }}>
-          Blog
-        </Link>
-      </p>
 
-      <section className="mt-10">
-        <h2 className="mt-0 mb-3 text-xl font-semibold">Latest posts</h2>
-        <p className="tag-row mb-4">
+      <section className="mt-10 flex flex-col gap-4">
+        <h2 className="m-0 text-xl font-semibold">Latest posts</h2>
+        <div className="flex flex-wrap gap-2">
           {POST_TAGS.map((tag) => (
             <TagBadge key={tag.id} tag={tag.id} />
           ))}
-        </p>
+        </div>
         <PostList posts={posts} />
       </section>
     </Page>
