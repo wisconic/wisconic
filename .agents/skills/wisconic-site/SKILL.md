@@ -57,6 +57,6 @@ npm run test:e2e
 - `npm run test:e2e` runs Playwright against the preview build.
 - Format style follows Vite+/Oxfmt defaults, with `semi: true`.
 - Keep unit and component fixtures generic. E2e should assert routes and behavior, not current post copy.
-- CI runs those four commands on Node 26 after installing Chromium.
+- CI runs those four commands on Node 26 after installing Chromium. On `ubuntu-latest`, install the Playwright Chromium build without `--with-deps`; the runner already has the browser libraries, and `--with-deps` only fetches extra fonts through apt.
 
 Set `PREVIEW_URL` to run the same Playwright checks against a Vercel preview or production URL.

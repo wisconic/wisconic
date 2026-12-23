@@ -29,7 +29,9 @@ jobs:
           cache: npm
           cache-dependency-path: website/package-lock.json
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      # ubuntu-latest already has Chromium's libraries. --with-deps only adds
+      # extra fonts and waits on the Ubuntu mirror.
+      - run: npx playwright install chromium
       - run: npm run build
       - run: npm run check
       - run: npm run test
