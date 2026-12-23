@@ -32,23 +32,23 @@ test('home, about, and blog render', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Tour' })).toHaveCount(0)
 })
 
-test('tag filtering keeps matching posts and can show an empty state', async ({
-  page,
-}) => {
+test('tag filtering keeps matching posts and can show an empty state', async ({ page }) => {
   await page.goto('/blog')
   await expect(page.getByRole('link', { name: 'under construction' }).first()).toBeVisible()
 
   await page.goto('/blog?tag=underconstruction')
-  await expect(
-    page.getByRole('link', { name: 'under construction' }).first(),
-  ).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByRole('link', { name: 'under construction' }).first()).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
   await expect(page.getByRole('link', { name: 'Lets Try This Again' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Come back to these' })).toHaveCount(0)
 
   await page.goto('/blog?tag=slop')
-  await expect(
-    page.getByRole('link', { name: 'slop ahead' }).first(),
-  ).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByRole('link', { name: 'slop ahead' }).first()).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
   await expect(page.getByRole('link', { name: 'Lets Try This Again' })).toBeVisible()
 
   await page.goto('/blog?tag=finished')
@@ -61,24 +61,25 @@ test('tag filtering keeps matching posts and can show an empty state', async ({
   await expect(page.getByRole('link', { name: 'Lets Try This Again' })).toBeVisible()
 })
 
-test('blog defaults to newest first and can sort oldest first', async ({
-  page,
-}) => {
+test('the mobile menu opens the primary pages', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Menu' }).click()
+  await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible()
+  await page.getByRole('dialog', { name: 'Menu' }).getByRole('link', { name: 'About' }).click()
+  await expect(page.getByRole('heading', { name: 'About' })).toBeVisible()
+})
+
+test('blog defaults to newest first and can sort oldest first', async ({ page }) => {
   await page.goto('/blog')
   await expect(
     page.locator('a[href="/blog/blogs-i-keep-open"], a[href="/blog/overhaul"]').nth(0),
   ).toHaveAttribute('href', '/blog/overhaul')
 
-  await expect(page.getByRole('link', { name: 'newest' })).toHaveAttribute(
-    'aria-current',
-    'page',
-  )
+  await expect(page.getByRole('link', { name: 'newest' })).toHaveAttribute('aria-current', 'page')
   await page.getByRole('link', { name: 'oldest' }).click()
   await expect(page).toHaveURL(/sort=oldest/)
-  await expect(page.getByRole('link', { name: 'oldest' })).toHaveAttribute(
-    'aria-current',
-    'page',
-  )
+  await expect(page.getByRole('link', { name: 'oldest' })).toHaveAttribute('aria-current', 'page')
   await expect(
     page.locator('a[href="/blog/blogs-i-keep-open"], a[href="/blog/overhaul"]').nth(0),
   ).toHaveAttribute('href', '/blog/blogs-i-keep-open')

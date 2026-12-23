@@ -1,9 +1,5 @@
 import { createFileRoute, stripSearchParams } from '@tanstack/react-router'
-import {
-  Empty,
-  EmptyHeader,
-  EmptyTitle,
-} from '@/components/ui/empty'
+import { Empty, EmptyHeader, EmptyTitle } from '@/components/ui/empty'
 import { BlogFilters } from '#/components/BlogFilters'
 import { BlogSort } from '#/components/BlogSort'
 import { Page } from '#/components/Page'
@@ -38,9 +34,7 @@ function BlogIndex() {
 
   return (
     <Page>
-      <h1 className="mt-0 mb-6 text-3xl font-semibold tracking-tight sm:text-4xl">
-        Blog
-      </h1>
+      <h1 className="mt-0 mb-6 text-3xl font-semibold tracking-tight sm:text-4xl">Blog</h1>
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <BlogFilters />
         <BlogSort />

@@ -16,13 +16,7 @@ import { SITE_TITLE } from '#/lib/site'
 const navLinkClass =
   'text-sm text-muted-foreground no-underline transition-colors hover:text-foreground'
 
-function NavLinks({
-  className,
-  onNavigate,
-}: {
-  className?: string
-  onNavigate?: () => void
-}) {
+function NavLinks({ className, onNavigate }: { className?: string; onNavigate?: () => void }) {
   return (
     <div className={cn('flex gap-4', className)}>
       <Link
@@ -66,10 +60,7 @@ export function Header() {
   return (
     <header>
       <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-3 px-4 py-4 sm:px-5 sm:py-5">
-        <Link
-          to="/"
-          className="shrink-0 font-semibold tracking-tight text-foreground no-underline"
-        >
+        <Link to="/" className="shrink-0 font-semibold tracking-tight text-foreground no-underline">
           {SITE_TITLE}
         </Link>
         <nav aria-label="Primary" className="flex items-center">
@@ -77,12 +68,7 @@ export function Header() {
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger
               render={
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="sm:hidden"
-                  aria-label="Menu"
-                />
+                <Button variant="outline" size="sm" className="sm:hidden" aria-label="Menu" />
               }
             >
               Menu
@@ -90,15 +76,10 @@ export function Header() {
             <SheetContent side="right">
               <SheetHeader>
                 <SheetTitle>Menu</SheetTitle>
-                <SheetDescription className="sr-only">
-                  Site pages
-                </SheetDescription>
+                <SheetDescription className="sr-only">Site pages</SheetDescription>
               </SheetHeader>
               <nav aria-label="Primary" className="px-4">
-                <NavLinks
-                  className="flex-col gap-3"
-                  onNavigate={() => setMenuOpen(false)}
-                />
+                <NavLinks className="flex-col gap-3" onNavigate={() => setMenuOpen(false)} />
               </nav>
             </SheetContent>
           </Sheet>

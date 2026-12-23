@@ -146,3 +146,20 @@ Load `.agents/skills/wisconic-site/SKILL.md` for layout, Content Collections, an
 
 Old Docusaurus URLs redirect from the pathless `src/routes/_deprecated/` layout and from `vercel.json`. The `_deprecated` folder name is not part of the public path. Each route file links the original source.
 
+## Standards
+
+Vite+ is the toolchain. Config lives in `vite.config.ts`.
+
+```bash
+npm run check
+npm run test
+npm run test:e2e
+npm run build
+```
+
+- `npm run check` formats, lints, and typechecks. Match the `fmt` block: single quotes, no semicolons, 2-space indent, print width 100.
+- Unit tests live next to source as `*.test.ts` and import from `vite-plus/test`.
+- Component tests live next to source as `*.browser.test.tsx` and run in Chromium through Vitest Browser Mode.
+- Playwright e2e stays in `e2e/` and covers the built site, redirects, and `PREVIEW_URL`.
+- Leave `AGENTS.md` and `src/routeTree.gen.ts` unformatted. Intent owns the generated skill block.
+

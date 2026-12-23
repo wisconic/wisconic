@@ -1,10 +1,4 @@
-import {
-  HeadContent,
-  Link,
-  Scripts,
-  createRootRoute,
-  useRouter,
-} from '@tanstack/react-router'
+import { HeadContent, Link, Scripts, createRootRoute, useRouter } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { Analytics } from '@vercel/analytics/react'
@@ -52,8 +46,7 @@ function NotFound() {
     <Page>
       <h1 className="m-0 text-3xl font-semibold">Page not found</h1>
       <p className="mt-3 text-muted-foreground">
-        That URL is not on this site.{' '}
-        <Link to="/">Go home</Link>
+        That URL is not on this site. <Link to="/">Go home</Link>
       </p>
     </Page>
   )

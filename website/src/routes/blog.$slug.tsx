@@ -27,9 +27,7 @@ function MissingPost() {
 
   return (
     <Page>
-      <h1 className="mt-0 mb-3 text-3xl font-semibold tracking-tight">
-        Post not found
-      </h1>
+      <h1 className="mt-0 mb-3 text-3xl font-semibold tracking-tight">Post not found</h1>
       <p className="text-muted-foreground">
         There is no post named {slug}.{' '}
         <Link to="/blog" search={{ tag: undefined, sort: 'newest' }}>

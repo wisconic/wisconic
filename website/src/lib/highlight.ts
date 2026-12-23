@@ -14,5 +14,4 @@ const highlighter = createHighlighter({
   languages: [plaintext, css, html, js, json, markdown, shell, ts, tsx],
 })
 
-export const highlightMarkdownCode =
-  createTanStackMarkdownHighlighter(highlighter)
+export const highlightMarkdownCode = createTanStackMarkdownHighlighter(highlighter)

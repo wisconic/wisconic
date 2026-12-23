@@ -24,9 +24,7 @@ function AboutPage() {
 
   return (
     <Page>
-      <h1 className="mt-0 mb-6 text-3xl font-semibold tracking-tight sm:text-4xl">
-        {page.title}
-      </h1>
+      <h1 className="mt-0 mb-6 text-3xl font-semibold tracking-tight sm:text-4xl">{page.title}</h1>
       <Markdown content={page.content} />
     </Page>
   )

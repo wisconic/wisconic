@@ -21,9 +21,7 @@ function Home() {
 
   return (
     <Page>
-      <h1 className="mt-0 mb-8 text-3xl font-semibold tracking-tight sm:text-5xl">
-        {SITE_TITLE}
-      </h1>
+      <h1 className="mt-0 mb-8 text-3xl font-semibold tracking-tight sm:text-5xl">{SITE_TITLE}</h1>
       <PostList posts={posts} />
     </Page>
   )

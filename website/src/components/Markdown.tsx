@@ -1,10 +1,7 @@
 import { createThemeCss } from '@tanstack/highlight/theme'
 import { githubDarkTheme } from '@tanstack/highlight/themes/github-dark'
 import { githubLightTheme } from '@tanstack/highlight/themes/github-light'
-import {
-  Markdown as ReactMarkdown,
-  type MarkdownComponents,
-} from '@tanstack/markdown/react'
+import { Markdown as ReactMarkdown, type MarkdownComponents } from '@tanstack/markdown/react'
 import type { ComponentProps } from 'react'
 import { highlightMarkdownCode } from '#/lib/highlight'
 
@@ -40,11 +37,7 @@ export function Markdown({ content }: { content: string }) {
   return (
     <div className="markdown-renderer">
       <style>{themeCss}</style>
-      <ReactMarkdown
-        headingAnchors
-        highlighter={highlightMarkdownCode}
-        components={components}
-      >
+      <ReactMarkdown headingAnchors highlighter={highlightMarkdownCode} components={components}>
         {content}
       </ReactMarkdown>
     </div>
