@@ -1,34 +1,41 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
+import { Page } from '#/components/Page'
+import { PostList } from '#/components/PostList'
 import { TagBadge } from '#/components/TagBadge'
-import { formatDate, getPosts } from '#/lib/content'
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '#/lib/site'
-import { POST_TAGS, getTag, isPostTag } from '#/lib/tags'
+import { getPosts } from '#/lib/content'
+import { blogSearchSchema } from '#/lib/search'
+import { pageHead } from '#/lib/seo'
+import { SITE_DESCRIPTION } from '#/lib/site'
+import { POST_TAGS, getTag } from '#/lib/tags'
 
 export const Route = createFileRoute('/blog/')({
-  validateSearch: (search: Record<string, unknown>) => ({
-    tag: isPostTag(search.tag) ? search.tag : undefined,
-  }),
-  head: () => ({
-    links: [{ rel: 'canonical', href: `${SITE_URL}/blog` }],
-    meta: [
-      { title: `Blog | ${SITE_TITLE}` },
-      { name: 'description', content: SITE_DESCRIPTION },
-    ],
-  }),
+  validateSearch: blogSearchSchema,
+  loaderDeps: ({ search }) => ({ tag: search.tag }),
+  loader: ({ deps }) => getPosts(deps.tag),
+  head: ({ match }) => {
+    const tag = match.search.tag
+    return pageHead({
+      title: tag ? `Blog · ${getTag(tag)?.label ?? tag}` : 'Blog',
+      description: SITE_DESCRIPTION,
+      path: tag ? `/blog?tag=${tag}` : '/blog',
+    })
+  },
   component: BlogIndex,
 })
 
 function BlogIndex() {
   const { tag } = Route.useSearch()
-  const posts = getPosts(tag)
+  const posts = Route.useLoaderData()
   const activeTag = tag ? getTag(tag) : undefined
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-5 sm:py-14">
-      <h1 className="mt-0 mb-3 text-3xl font-semibold tracking-tight sm:text-4xl">Blog</h1>
+    <Page>
+      <h1 className="mt-0 mb-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+        Blog
+      </h1>
       <p className="mt-0 mb-3 text-[var(--muted)]">
         {activeTag
-          ? `Filtered to ${activeTag.emoji} ${activeTag.label}.`
+          ? activeTag.blurb
           : 'Loose notes. Some of them might even be finished.'}
       </p>
       <p className="tag-row mb-5">
@@ -45,38 +52,18 @@ function BlogIndex() {
           <TagBadge key={item.id} tag={item.id} active={tag === item.id} />
         ))}
       </p>
-      {posts.length === 0 ? (
-        <p className="text-[var(--muted)]">No posts in this pile yet.</p>
-      ) : (
-        <ul className="mt-6 list-none space-y-3 p-0 sm:mt-8 sm:space-y-4">
-          {posts.map((post) => (
-            <li
-              key={post.slug}
-              className="rounded-2xl border border-[var(--line)] bg-[var(--card)] p-3 sm:p-4"
-            >
-              <Link
-                to="/blog/$slug"
-                params={{ slug: post.slug }}
-                className="text-lg font-semibold text-[var(--ink)] no-underline"
-              >
-                {post.title}
-              </Link>
-              <p className="mt-1 mb-2 text-[var(--muted)]">{post.description}</p>
-              <p className="tag-row mt-2 mb-2">
-                {post.tags.map((postTag) => (
-                  <TagBadge key={postTag} tag={postTag} />
-                ))}
-              </p>
-              <time
-                className="block text-sm text-[var(--muted)]"
-                dateTime={post.published}
-              >
-                {formatDate(post.published)}
-              </time>
-            </li>
-          ))}
-        </ul>
-      )}
-    </main>
+      <div className="mt-6 sm:mt-8">
+        {posts.length === 0 && tag ? (
+          <p className="text-[var(--muted)]">
+            No posts in this pile yet. Try{' '}
+            <a href="https://tkdodo.eu/blog">TkDodo</a>,{' '}
+            <a href="https://tannerlinsley.com/">Tanner Linsley</a>, or{' '}
+            <a href="https://tanstack.com/blog">TanStack</a>.
+          </p>
+        ) : (
+          <PostList posts={posts} showTags />
+        )}
+      </div>
+    </Page>
   )
 }

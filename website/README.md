@@ -18,8 +18,37 @@ Open [http://localhost:3000](http://localhost:3000).
 
 The slug is the filename.
 
+## Checks
+
+```bash
+npm run build
+npm run typecheck
+npm run test:e2e
+```
+
+`PREVIEW_URL=https://example.vercel.app npm run test:e2e` runs the same checks against a deployed preview.
+
+## Intent
+
+TanStack package skills are enabled in `package.json`. From this directory:
+
+```bash
+npm run intent -- list
+```
+
+## Deprecated URLs
+
+`src/routes/_deprecated/` is a pathless TanStack layout. The folder name stays out of the public URL. Child routes still match the old Docusaurus paths and redirect. `vercel.json` repeats the same redirects for production. Each route file links the original source and the commit that removed it.
+
+`/timeline` redirects to `/blog/overhaul`.
+
+## Node
+
+CI and Vercel use Node.js 26.x. `engines.node` stays `>=22`.
+
 ## Build
 
 ```bash
 npm run build
 ```
+

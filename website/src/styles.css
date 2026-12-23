@@ -40,6 +40,21 @@ a {
   color: var(--accent);
 }
 
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 20;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  padding: 0.5rem 0.8rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
 .site-header {
   overflow: visible;
 }
@@ -64,7 +79,10 @@ a {
 }
 
 .menu-button:focus-visible,
-.nav-link:focus-visible {
+.nav-link:focus-visible,
+.tag-badge:focus-visible,
+.skip-link:focus-visible,
+a:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
@@ -142,6 +160,46 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.post-card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--card);
+  padding: 0.75rem;
+}
+
+@media (width >= 40rem) {
+  .post-card {
+    padding: 1rem;
+  }
+}
+
+.post-card:hover,
+.post-card:focus-within {
+  border-color: var(--accent);
+}
+
+.post-card:has(.post-card-link:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.post-card-link:focus-visible {
+  outline: none;
+}
+
+.post-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.post-card-tags {
+  position: relative;
+  z-index: 1;
 }
 
 .tag-badge {
@@ -224,9 +282,16 @@ a {
   padding: 0.9rem 1rem;
 }
 
-.markdown-renderer .heading-anchor,
-.markdown-renderer a.heading-anchor {
+.markdown-renderer .anchor-heading,
+.markdown-renderer a.anchor-heading-link {
   margin-left: 0.35rem;
   text-decoration: none;
-  opacity: 0.45;
+  opacity: 0;
+}
+
+.markdown-renderer h1:hover .anchor-heading,
+.markdown-renderer h2:hover .anchor-heading,
+.markdown-renderer h3:hover .anchor-heading,
+.markdown-renderer .anchor-heading:focus-visible {
+  opacity: 0.55;
 }
