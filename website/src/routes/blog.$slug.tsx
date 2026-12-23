@@ -30,7 +30,7 @@ function MissingPost() {
       <h1 className="mt-0 mb-3 text-3xl font-semibold tracking-tight">
         Post not found
       </h1>
-      <p className="text-[var(--muted)]">
+      <p className="text-muted-foreground">
         There is no post named {slug}.{' '}
         <Link to="/blog" search={{ tag: undefined }}>
           Back to the blog
@@ -46,7 +46,7 @@ function BlogPost() {
   return (
     <Page>
       <article>
-        <p className="m-0 text-sm text-[var(--muted)]">
+        <p className="m-0 text-sm text-muted-foreground">
           <time dateTime={post.published}>{formatDate(post.published)}</time>
         </p>
         <h1 className="mt-2 mb-4 text-3xl font-semibold tracking-tight sm:text-4xl">

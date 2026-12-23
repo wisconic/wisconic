@@ -1,4 +1,18 @@
 import { Link } from '@tanstack/react-router'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from '@/components/ui/empty'
 import { TagBadge } from '#/components/TagBadge'
 import { formatDate } from '#/lib/content'
 import type { PostTag } from '#/lib/tags'
@@ -19,34 +33,53 @@ export function PostList({
   showTags?: boolean
 }) {
   if (posts.length === 0) {
-    return <p className="text-[var(--muted)]">No posts in this pile yet.</p>
+    return (
+      <Empty className="items-start p-0 text-left">
+        <EmptyHeader className="items-start">
+          <EmptyTitle>No posts in this pile yet.</EmptyTitle>
+          <EmptyDescription>
+            Check back when something new lands here.
+          </EmptyDescription>
+        </EmptyHeader>
+      </Empty>
+    )
   }
 
   return (
-    <ul className="m-0 list-none space-y-3 p-0 sm:space-y-4">
+    <ul className="m-0 flex list-none flex-col gap-3 p-0 sm:gap-4">
       {posts.map((post) => (
-        <li key={post.slug} className="post-card">
-          <Link
-            to="/blog/$slug"
-            params={{ slug: post.slug }}
-            className="post-card-link text-lg font-semibold text-[var(--ink)] no-underline"
-          >
-            {post.title}
-          </Link>
-          <p className="mt-1 mb-2 text-[var(--muted)]">{post.description}</p>
-          {showTags && post.tags.length > 0 ? (
-            <p className="tag-row post-card-tags mt-2 mb-2">
-              {post.tags.map((tag) => (
-                <TagBadge key={tag} tag={tag} />
-              ))}
-            </p>
-          ) : null}
-          <time
-            className="block text-sm text-[var(--muted)]"
-            dateTime={post.published}
-          >
-            {formatDate(post.published)}
-          </time>
+        <li key={post.slug}>
+          <Card className="post-card">
+            <CardHeader>
+              <CardTitle>
+                <Link
+                  to="/blog/$slug"
+                  params={{ slug: post.slug }}
+                  className="post-card-link text-foreground no-underline"
+                >
+                  {post.title}
+                </Link>
+              </CardTitle>
+              <CardDescription>{post.description}</CardDescription>
+            </CardHeader>
+            {showTags && post.tags.length > 0 ? (
+              <CardContent>
+                <p className="tag-row post-card-tags m-0">
+                  {post.tags.map((tag) => (
+                    <TagBadge key={tag} tag={tag} />
+                  ))}
+                </p>
+              </CardContent>
+            ) : null}
+            <CardFooter>
+              <time
+                className="text-sm text-muted-foreground"
+                dateTime={post.published}
+              >
+                {formatDate(post.published)}
+              </time>
+            </CardFooter>
+          </Card>
         </li>
       ))}
     </ul>

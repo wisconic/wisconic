@@ -23,13 +23,13 @@ function Home() {
 
   return (
     <Page>
-      <p className="m-0 text-sm uppercase tracking-[0.18em] text-[var(--muted)]">
+      <p className="m-0 text-sm uppercase tracking-[0.18em] text-muted-foreground">
         Coming soon-ish
       </p>
       <h1 className="mt-2 mb-3 text-3xl font-semibold tracking-tight sm:text-5xl">
         {SITE_TITLE}
       </h1>
-      <p className="m-0 text-base text-[var(--muted)] sm:text-lg">{SITE_TAGLINE}</p>
+      <p className="m-0 text-base text-muted-foreground sm:text-lg">{SITE_TAGLINE}</p>
       <p className="mt-3 mb-0">
         <Link to="/about">About</Link>
         {' · '}

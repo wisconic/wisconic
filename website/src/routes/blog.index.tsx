@@ -1,4 +1,11 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
+import { Badge } from '@/components/ui/badge'
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from '@/components/ui/empty'
 import { Page } from '#/components/Page'
 import { PostList } from '#/components/PostList'
 import { TagBadge } from '#/components/TagBadge'
@@ -33,33 +40,42 @@ function BlogIndex() {
       <h1 className="mt-0 mb-3 text-3xl font-semibold tracking-tight sm:text-4xl">
         Blog
       </h1>
-      <p className="mt-0 mb-3 text-[var(--muted)]">
+      <p className="mt-0 mb-3 text-muted-foreground">
         {activeTag
           ? activeTag.blurb
           : 'Loose notes. Some of them might even be finished.'}
       </p>
       <p className="tag-row mb-5">
-        <Link
-          to="/blog"
-          search={{ tag: undefined }}
-          className={tag ? 'tag-badge' : 'tag-badge is-active'}
-          activeOptions={{ includeSearch: true, explicitUndefined: true }}
-          aria-current={!tag ? 'page' : false}
+        <Badge
+          variant={tag ? 'outline' : 'default'}
+          render={
+            <Link
+              to="/blog"
+              search={{ tag: undefined }}
+              activeOptions={{ includeSearch: true, explicitUndefined: true }}
+              aria-current={!tag ? 'page' : false}
+            />
+          }
         >
           all
-        </Link>
+        </Badge>
         {POST_TAGS.map((item) => (
           <TagBadge key={item.id} tag={item.id} active={tag === item.id} />
         ))}
       </p>
       <div className="mt-6 sm:mt-8">
         {posts.length === 0 && tag ? (
-          <p className="text-[var(--muted)]">
-            No posts in this pile yet. Try{' '}
-            <a href="https://tkdodo.eu/blog">TkDodo</a>,{' '}
-            <a href="https://tannerlinsley.com/">Tanner Linsley</a>, or{' '}
-            <a href="https://tanstack.com/blog">TanStack</a>.
-          </p>
+          <Empty className="items-start p-0 text-left">
+            <EmptyHeader className="items-start">
+              <EmptyTitle>Nothing tagged here yet</EmptyTitle>
+              <EmptyDescription>
+                No posts in this pile yet. Try{' '}
+                <a href="https://tkdodo.eu/blog">TkDodo</a>,{' '}
+                <a href="https://tannerlinsley.com/">Tanner Linsley</a>, or{' '}
+                <a href="https://tanstack.com/blog">TanStack</a>.
+              </EmptyDescription>
+            </EmptyHeader>
+          </Empty>
         ) : (
           <PostList posts={posts} showTags />
         )}
