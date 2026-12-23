@@ -1,5 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router'
 import { useEffect } from 'react'
+import { Button } from '@/components/ui/button'
+import { Separator } from '@/components/ui/separator'
 import { SITE_TITLE } from '#/lib/site'
 
 const MENU_ID = 'site-menu'
@@ -19,17 +21,19 @@ export function Header() {
   }, [pathname])
 
   return (
-    <header className="site-header border-b border-[var(--line)]">
+    <header className="site-header">
       <div className="header-inner mx-auto flex w-full max-w-2xl items-center justify-between gap-3 px-4 py-4 sm:gap-4 sm:px-5 sm:py-5">
         <Link
           to="/"
-          className="shrink-0 font-semibold tracking-tight text-[var(--ink)] no-underline"
+          className="shrink-0 font-semibold tracking-tight text-foreground no-underline"
         >
           {SITE_TITLE}
         </Link>
         <nav className="site-nav" aria-label="Primary">
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             className="menu-button"
             popoverTarget={MENU_ID}
             popoverTargetAction="toggle"
@@ -37,7 +41,7 @@ export function Header() {
             aria-label="Menu"
           >
             Menu
-          </button>
+          </Button>
           <ul id={MENU_ID} className="site-menu" popover="auto">
             <li>
               <Link
@@ -71,6 +75,7 @@ export function Header() {
           </ul>
         </nav>
       </div>
+      <Separator />
     </header>
   )
 }

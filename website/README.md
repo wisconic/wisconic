@@ -1,6 +1,6 @@
 # website
 
-TanStack Start personal site. Markdown lives in `content/`.
+TanStack Start personal site. Markdown lives in `content/`. UI primitives come from shadcn/ui on Base UI.
 
 ## Develop
 

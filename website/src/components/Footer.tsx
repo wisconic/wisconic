@@ -1,9 +1,11 @@
+import { Separator } from '@/components/ui/separator'
 import { SITE_TITLE } from '#/lib/site'
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-[var(--line)]">
-      <div className="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm text-[var(--muted)] sm:px-5 sm:py-6">
+    <footer className="mt-auto">
+      <Separator />
+      <div className="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm text-muted-foreground sm:px-5 sm:py-6">
         <p className="m-0">
           © {new Date().getFullYear()} {SITE_TITLE}
         </p>

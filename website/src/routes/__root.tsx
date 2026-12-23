@@ -8,6 +8,7 @@ import {
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { Analytics } from '@vercel/analytics/react'
+import { Button } from '@/components/ui/button'
 import { Footer } from '#/components/Footer'
 import { Header } from '#/components/Header'
 import { Page } from '#/components/Page'
@@ -50,7 +51,7 @@ function NotFound() {
   return (
     <Page>
       <h1 className="m-0 text-3xl font-semibold">Page not found</h1>
-      <p className="mt-3 text-[var(--muted)]">
+      <p className="mt-3 text-muted-foreground">
         That URL is not on this site.{' '}
         <Link to="/">Go home</Link>
       </p>
@@ -64,19 +65,19 @@ function RootError({ error }: { error: unknown }) {
   return (
     <Page>
       <h1 className="m-0 text-3xl font-semibold">Something went wrong</h1>
-      <p className="mt-3 text-[var(--muted)]">
+      <p className="mt-3 text-muted-foreground">
         {error instanceof Error ? error.message : 'The page could not be loaded.'}
       </p>
       <p className="mt-4">
-        <button
+        <Button
           type="button"
-          className="menu-button"
+          variant="outline"
           onClick={() => {
             void router.invalidate()
           }}
         >
           Try again
-        </button>
+        </Button>
       </p>
     </Page>
   )
