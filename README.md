@@ -1,6 +1,6 @@
-Nic from Wisconsin (aka wisconic)
+Nic from Wisconsin
 
-- 🧀 Proud Cheesehead
-- 🦌 Bucks in 6
 - ⚾️ Roll Out the Barrel
 - 🦡 Jump Around
+- 🧀 Proud Cheesehead
+- 🦌 Bucks in 6
