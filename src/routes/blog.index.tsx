@@ -61,6 +61,7 @@ function BlogIndex() {
               >
                 {post.title}
               </Link>
+              <p className="mt-1 mb-2 text-[var(--muted)]">{post.description}</p>
               <p className="tag-row mt-2 mb-2">
                 {post.tags.map((postTag) => (
                   <TagBadge key={postTag} tag={postTag} />

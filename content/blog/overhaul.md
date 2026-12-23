@@ -1,6 +1,6 @@
 ---
 title: Overhaul
-description: The old starter site retired. This one is a workbench with a view.
+description: From Docusaurus to TanStack Start.
 published: '2026-12-22'
 tags:
   - underconstruction

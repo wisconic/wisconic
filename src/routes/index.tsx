@@ -54,8 +54,9 @@ function Home() {
               >
                 {post.title}
               </Link>
+              <p className="mt-1 mb-2 text-[var(--muted)]">{post.description}</p>
               <time
-                className="mt-1 block text-sm text-[var(--muted)]"
+                className="block text-sm text-[var(--muted)]"
                 dateTime={post.published}
               >
                 {formatDate(post.published)}
