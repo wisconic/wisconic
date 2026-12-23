@@ -5,10 +5,16 @@ export function getPage(slug: string) {
   return allPages.find((page) => page.slug === slug)
 }
 
-export function getPosts(tag?: PostTag) {
+export type PostSort = 'newest' | 'oldest'
+
+export function getPosts(tag?: PostTag, sort: PostSort = 'newest') {
   return [...allPosts]
     .filter((post) => (tag ? post.tags.includes(tag) : true))
-    .sort((a, b) => b.published.localeCompare(a.published))
+    .sort((a, b) =>
+      sort === 'oldest'
+        ? a.published.localeCompare(b.published)
+        : b.published.localeCompare(a.published),
+    )
 }
 
 export function getPost(slug: string) {
@@ -19,6 +25,13 @@ export function formatDate(value: string) {
   return new Date(`${value}T00:00:00`).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
+    day: 'numeric',
+  })
+}
+
+export function formatShortDate(value: string) {
+  return new Date(`${value}T00:00:00`).toLocaleDateString('en-US', {
+    month: 'short',
     day: 'numeric',
   })
 }

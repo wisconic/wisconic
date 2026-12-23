@@ -3,9 +3,15 @@ import { expect, test } from '@playwright/test'
 test('home, about, and blog render', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'wisconic' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Come back to these' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Lets Try This Again' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Timeline' })).toHaveCount(0)
   await expect(page.getByRole('link', { name: 'Tour' })).toHaveCount(0)
+
+  await expect(page.getByRole('link', { name: 'Come back to these' })).toBeVisible()
+  await expect(
+    page.locator('a[href="/blog/blogs-i-keep-open"], a[href="/blog/overhaul"]').nth(0),
+  ).toHaveAttribute('href', '/blog/overhaul')
 
   await page.goto('/about')
   await expect(page.getByRole('heading', { name: 'About' })).toBeVisible()
@@ -13,12 +19,13 @@ test('home, about, and blog render', async ({ page }) => {
 
   await page.goto('/blog')
   await expect(page.getByRole('heading', { name: 'Blog' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Come back to these' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Lets Try This Again' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Tour' })).toHaveCount(0)
 
   await page.goto('/timeline')
   await expect(page).toHaveURL(/\/blog\/overhaul$/)
-  await expect(page.getByRole('heading', { name: 'Overhaul' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Lets Try This Again' })).toBeVisible()
   await expect(
     page.getByText('Replace the Docusaurus starter with Markdown on TanStack Start.'),
   ).toBeVisible()
@@ -29,30 +36,57 @@ test('tag filtering keeps matching posts and can show an empty state', async ({
   page,
 }) => {
   await page.goto('/blog')
-  await expect(page.getByRole('link', { name: 'finished' }).first()).toBeVisible()
+  await expect(page.getByRole('link', { name: 'under construction' }).first()).toBeVisible()
 
   await page.goto('/blog?tag=underconstruction')
   await expect(
-    page.getByText('Drafts. Unfinished, and subject to edit without warning.'),
-  ).toBeVisible()
-  await expect(
     page.getByRole('link', { name: 'under construction' }).first(),
-  ).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
+  ).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByRole('link', { name: 'Lets Try This Again' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Come back to these' })).toHaveCount(0)
 
   await page.goto('/blog?tag=slop')
-  await expect(page.getByText('Beware of un-proofed AI slop.')).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: 'slop ahead' }).first(),
+  ).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByRole('link', { name: 'Lets Try This Again' })).toBeVisible()
 
   await page.goto('/blog?tag=finished')
-  await expect(page.getByText('Finished. Left as written.')).toBeVisible()
-  await expect(page.getByRole('link', { name: 'finished' }).first()).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Overhaul' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Blog' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Come back to these' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Lets Try This Again' })).toBeVisible()
+
+  await page.goto('/blog?tag=not-a-tag')
+  await expect(page.getByRole('heading', { name: 'Blog' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Lets Try This Again' })).toBeVisible()
+})
+
+test('blog defaults to newest first and can sort oldest first', async ({
+  page,
+}) => {
+  await page.goto('/blog')
   await expect(
-    page.getByText(
-      'No posts in this pile yet. Try TkDodo, Tanner Linsley, or TanStack.',
-    ),
-  ).toBeVisible()
+    page.locator('a[href="/blog/blogs-i-keep-open"], a[href="/blog/overhaul"]').nth(0),
+  ).toHaveAttribute('href', '/blog/overhaul')
+
+  await expect(page.getByRole('link', { name: 'newest' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+  await page.getByRole('link', { name: 'oldest' }).click()
+  await expect(page).toHaveURL(/sort=oldest/)
+  await expect(page.getByRole('link', { name: 'oldest' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  )
+  await expect(
+    page.locator('a[href="/blog/blogs-i-keep-open"], a[href="/blog/overhaul"]').nth(0),
+  ).toHaveAttribute('href', '/blog/blogs-i-keep-open')
+})
+
+test('the reading list post links the blogs it names', async ({ page }) => {
+  await page.goto('/blog/blogs-i-keep-open')
+  await expect(page.getByRole('heading', { name: 'Come back to these' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'TkDodo' })).toHaveAttribute(
     'href',
     'https://tkdodo.eu/blog',
@@ -65,10 +99,6 @@ test('tag filtering keeps matching posts and can show an empty state', async ({
     'href',
     'https://tanstack.com/blog',
   )
-
-  await page.goto('/blog?tag=not-a-tag')
-  await expect(page.getByRole('heading', { name: 'Blog' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
 })
 
 test('missing posts return the not-found page', async ({ page }) => {
@@ -104,11 +134,14 @@ test('rss and sitemap are published', async ({ request }) => {
   const rss = await request.get('/rss.xml')
   expect(rss.ok()).toBeTruthy()
   expect(rss.headers()['content-type']).toContain('application/rss+xml')
-  expect(await rss.text()).toContain('<title>Overhaul</title>')
+  const rssXml = await rss.text()
+  expect(rssXml).toContain('<title>Come back to these</title>')
+  expect(rssXml).toContain('<title>Lets Try This Again</title>')
 
   const sitemap = await request.get('/sitemap.xml')
   expect(sitemap.ok()).toBeTruthy()
   const sitemapXml = await sitemap.text()
+  expect(sitemapXml).toContain('/blog/blogs-i-keep-open')
   expect(sitemapXml).toContain('/blog/overhaul')
   expect(sitemapXml).not.toContain('/tour')
 })

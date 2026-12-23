@@ -1,24 +1,26 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
-import { Badge } from '@/components/ui/badge'
+import { createFileRoute, stripSearchParams } from '@tanstack/react-router'
 import {
   Empty,
-  EmptyDescription,
   EmptyHeader,
   EmptyTitle,
 } from '@/components/ui/empty'
+import { BlogFilters } from '#/components/BlogFilters'
+import { BlogSort } from '#/components/BlogSort'
 import { Page } from '#/components/Page'
 import { PostList } from '#/components/PostList'
-import { TagBadge } from '#/components/TagBadge'
 import { getPosts } from '#/lib/content'
-import { blogSearchSchema } from '#/lib/search'
+import { blogSearchDefaults, blogSearchSchema } from '#/lib/search'
 import { pageHead } from '#/lib/seo'
 import { SITE_DESCRIPTION } from '#/lib/site'
-import { POST_TAGS, getTag } from '#/lib/tags'
+import { getTag } from '#/lib/tags'
 
 export const Route = createFileRoute('/blog/')({
   validateSearch: blogSearchSchema,
-  loaderDeps: ({ search }) => ({ tag: search.tag }),
-  loader: ({ deps }) => getPosts(deps.tag),
+  search: {
+    middlewares: [stripSearchParams(blogSearchDefaults)],
+  },
+  loaderDeps: ({ search }) => ({ tag: search.tag, sort: search.sort }),
+  loader: ({ deps }) => getPosts(deps.tag, deps.sort),
   head: ({ match }) => {
     const tag = match.search.tag
     return pageHead({
@@ -33,53 +35,25 @@ export const Route = createFileRoute('/blog/')({
 function BlogIndex() {
   const { tag } = Route.useSearch()
   const posts = Route.useLoaderData()
-  const activeTag = tag ? getTag(tag) : undefined
 
   return (
     <Page>
-      <h1 className="mt-0 mb-3 text-3xl font-semibold tracking-tight sm:text-4xl">
+      <h1 className="mt-0 mb-6 text-3xl font-semibold tracking-tight sm:text-4xl">
         Blog
       </h1>
-      <p className="mt-0 mb-3 text-muted-foreground">
-        {activeTag
-          ? activeTag.blurb
-          : 'Loose notes. Some of them might even be finished.'}
-      </p>
-      <p className="tag-row mb-5">
-        <Badge
-          variant={tag ? 'outline' : 'default'}
-          render={
-            <Link
-              to="/blog"
-              search={{ tag: undefined }}
-              activeOptions={{ includeSearch: true, explicitUndefined: true }}
-              aria-current={!tag ? 'page' : false}
-            />
-          }
-        >
-          all
-        </Badge>
-        {POST_TAGS.map((item) => (
-          <TagBadge key={item.id} tag={item.id} active={tag === item.id} />
-        ))}
-      </p>
-      <div className="mt-6 sm:mt-8">
-        {posts.length === 0 && tag ? (
-          <Empty className="items-start p-0 text-left">
-            <EmptyHeader className="items-start">
-              <EmptyTitle>Nothing tagged here yet</EmptyTitle>
-              <EmptyDescription>
-                No posts in this pile yet. Try{' '}
-                <a href="https://tkdodo.eu/blog">TkDodo</a>,{' '}
-                <a href="https://tannerlinsley.com/">Tanner Linsley</a>, or{' '}
-                <a href="https://tanstack.com/blog">TanStack</a>.
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        ) : (
-          <PostList posts={posts} showTags />
-        )}
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <BlogFilters />
+        <BlogSort />
       </div>
+      {posts.length === 0 && tag ? (
+        <Empty className="items-start p-0 text-left">
+          <EmptyHeader className="items-start">
+            <EmptyTitle>Nothing here yet</EmptyTitle>
+          </EmptyHeader>
+        </Empty>
+      ) : (
+        <PostList posts={posts} />
+      )}
     </Page>
   )
 }

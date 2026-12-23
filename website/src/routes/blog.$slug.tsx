@@ -32,7 +32,7 @@ function MissingPost() {
       </h1>
       <p className="text-muted-foreground">
         There is no post named {slug}.{' '}
-        <Link to="/blog" search={{ tag: undefined }}>
+        <Link to="/blog" search={{ tag: undefined, sort: 'newest' }}>
           Back to the blog
         </Link>
       </p>
@@ -53,11 +53,11 @@ function BlogPost() {
           {post.title}
         </h1>
         {post.tags.length > 0 ? (
-          <p className="tag-row mb-5">
+          <div className="mb-5 flex flex-wrap gap-2">
             {post.tags.map((tag) => (
               <TagBadge key={tag} tag={tag} />
             ))}
-          </p>
+          </div>
         ) : null}
         <Markdown content={post.content} />
       </article>
