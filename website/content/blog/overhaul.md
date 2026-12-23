@@ -1,6 +1,6 @@
 ---
-title: Overhaul
-description: From Docusaurus to TanStack Start.
+title: Lets Try This Again
+description: From a Docusaurus to TanStack & and AI foundation
 published: '2026-12-22'
 tags:
   - underconstruction

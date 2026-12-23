@@ -1,7 +1,7 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { Markdown } from '#/components/Markdown'
 import { Page } from '#/components/Page'
-import { TagLink } from '#/components/TagLink'
+import { TagBadge } from '#/components/TagBadge'
 import { formatDate, getPost } from '#/lib/content'
 import { pageHead } from '#/lib/seo'
 
@@ -53,9 +53,9 @@ function BlogPost() {
           {post.title}
         </h1>
         {post.tags.length > 0 ? (
-          <div className="mb-5 flex flex-wrap gap-x-3 gap-y-1">
+          <div className="mb-5 flex flex-wrap gap-2">
             {post.tags.map((tag) => (
-              <TagLink key={tag} tag={tag} />
+              <TagBadge key={tag} tag={tag} />
             ))}
           </div>
         ) : null}

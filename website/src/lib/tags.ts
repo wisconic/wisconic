@@ -1,15 +1,24 @@
+import { Bot, Construction, type LucideIcon } from 'lucide-react'
+
 export const POST_TAGS = [
   {
     id: 'underconstruction',
     label: 'under construction',
-    blurb: 'Drafts. Unfinished, and subject to edit without warning.',
+    shortLabel: 'draft',
+    icon: Construction,
   },
   {
     id: 'slop',
     label: 'slop ahead',
-    blurb: 'Beware of un-proofed AI slop.',
+    shortLabel: 'slop',
+    icon: Bot,
   },
-] as const
+] as const satisfies ReadonlyArray<{
+  id: string
+  label: string
+  shortLabel: string
+  icon: LucideIcon
+}>
 
 export type PostTag = (typeof POST_TAGS)[number]['id']
 

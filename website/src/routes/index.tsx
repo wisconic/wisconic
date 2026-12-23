@@ -3,7 +3,7 @@ import { Page } from '#/components/Page'
 import { PostList } from '#/components/PostList'
 import { getPosts } from '#/lib/content'
 import { pageHead } from '#/lib/seo'
-import { SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '#/lib/site'
+import { SITE_DESCRIPTION, SITE_TITLE } from '#/lib/site'
 
 export const Route = createFileRoute('/')({
   loader: () => getPosts(),
@@ -21,18 +21,10 @@ function Home() {
 
   return (
     <Page>
-      <p className="m-0 text-sm uppercase tracking-[0.18em] text-muted-foreground">
-        Coming soon-ish
-      </p>
-      <h1 className="mt-2 mb-3 text-3xl font-semibold tracking-tight sm:text-5xl">
+      <h1 className="mt-0 mb-8 text-3xl font-semibold tracking-tight sm:text-5xl">
         {SITE_TITLE}
       </h1>
-      <p className="m-0 text-base text-muted-foreground sm:text-lg">{SITE_TAGLINE}</p>
-
-      <section className="mt-10 flex flex-col gap-4">
-        <h2 className="m-0 text-xl font-semibold">Latest posts</h2>
-        <PostList posts={posts} />
-      </section>
+      <PostList posts={posts} />
     </Page>
   )
 }
