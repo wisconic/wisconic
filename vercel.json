@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "tanstack-start",
+  "redirects": [
+    { "source": "/docs/hello", "destination": "/about", "permanent": true },
+    { "source": "/docs/:path*", "destination": "/", "permanent": false },
+    { "source": "/markdown-page", "destination": "/", "permanent": false },
+    { "source": "/my-first-markdown", "destination": "/", "permanent": false },
+    { "source": "/my-first-page", "destination": "/", "permanent": false }
+  ]
+}
