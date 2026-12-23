@@ -34,6 +34,7 @@ export function Header() {
             popoverTarget={MENU_ID}
             popoverTargetAction="toggle"
             aria-controls={MENU_ID}
+            aria-label="Menu"
           >
             Menu
           </button>

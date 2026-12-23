@@ -10,14 +10,26 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DeprecatedRouteImport } from './routes/_deprecated'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TimelineRouteImport } from './routes/timeline'
+import { Route as DeprecatedMarkdownPageRouteImport } from './routes/_deprecated/markdown-page'
+import { Route as DeprecatedMyFirstMarkdownRouteImport } from './routes/_deprecated/my-first-markdown'
+import { Route as DeprecatedMyFirstPageRouteImport } from './routes/_deprecated/my-first-page'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as DeprecatedDocsSplatRouteImport } from './routes/_deprecated/docs.$'
+import { Route as DeprecatedDocsHelloRouteImport } from './routes/_deprecated/docs.hello'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeprecatedRoute = DeprecatedRouteImport.update({
+  id: '/_deprecated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -30,6 +42,32 @@ const RssDotxmlRoute = RssDotxmlRouteImport.update({
   path: '/rss.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TimelineRoute = TimelineRouteImport.update({
+  id: '/timeline',
+  path: '/timeline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeprecatedMarkdownPageRoute = DeprecatedMarkdownPageRouteImport.update({
+  id: '/markdown-page',
+  path: '/markdown-page',
+  getParentRoute: () => DeprecatedRoute,
+} as any)
+const DeprecatedMyFirstMarkdownRoute =
+  DeprecatedMyFirstMarkdownRouteImport.update({
+    id: '/my-first-markdown',
+    path: '/my-first-markdown',
+    getParentRoute: () => DeprecatedRoute,
+  } as any)
+const DeprecatedMyFirstPageRoute = DeprecatedMyFirstPageRouteImport.update({
+  id: '/my-first-page',
+  path: '/my-first-page',
+  getParentRoute: () => DeprecatedRoute,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -40,41 +78,114 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DeprecatedDocsSplatRoute = DeprecatedDocsSplatRouteImport.update({
+  id: '/docs/$',
+  path: '/docs/$',
+  getParentRoute: () => DeprecatedRoute,
+} as any)
+const DeprecatedDocsHelloRoute = DeprecatedDocsHelloRouteImport.update({
+  id: '/docs/hello',
+  path: '/docs/hello',
+  getParentRoute: () => DeprecatedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/rss.xml': typeof RssDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/timeline': typeof TimelineRoute
+  '/markdown-page': typeof DeprecatedMarkdownPageRoute
+  '/my-first-markdown': typeof DeprecatedMyFirstMarkdownRoute
+  '/my-first-page': typeof DeprecatedMyFirstPageRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/docs/$': typeof DeprecatedDocsSplatRoute
+  '/docs/hello': typeof DeprecatedDocsHelloRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/rss.xml': typeof RssDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/timeline': typeof TimelineRoute
+  '/markdown-page': typeof DeprecatedMarkdownPageRoute
+  '/my-first-markdown': typeof DeprecatedMyFirstMarkdownRoute
+  '/my-first-page': typeof DeprecatedMyFirstPageRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
+  '/docs/$': typeof DeprecatedDocsSplatRoute
+  '/docs/hello': typeof DeprecatedDocsHelloRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_deprecated': typeof DeprecatedRouteWithChildren
   '/about': typeof AboutRoute
   '/rss.xml': typeof RssDotxmlRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/timeline': typeof TimelineRoute
+  '/_deprecated/markdown-page': typeof DeprecatedMarkdownPageRoute
+  '/_deprecated/my-first-markdown': typeof DeprecatedMyFirstMarkdownRoute
+  '/_deprecated/my-first-page': typeof DeprecatedMyFirstPageRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
+  '/_deprecated/docs/$': typeof DeprecatedDocsSplatRoute
+  '/_deprecated/docs/hello': typeof DeprecatedDocsHelloRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/rss.xml' | '/blog/$slug' | '/blog/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/rss.xml'
+    | '/sitemap.xml'
+    | '/timeline'
+    | '/markdown-page'
+    | '/my-first-markdown'
+    | '/my-first-page'
+    | '/blog/$slug'
+    | '/blog/'
+    | '/docs/$'
+    | '/docs/hello'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/rss.xml' | '/blog/$slug' | '/blog'
-  id: '__root__' | '/' | '/about' | '/rss.xml' | '/blog/$slug' | '/blog/'
+  to:
+    | '/'
+    | '/about'
+    | '/rss.xml'
+    | '/sitemap.xml'
+    | '/timeline'
+    | '/markdown-page'
+    | '/my-first-markdown'
+    | '/my-first-page'
+    | '/blog/$slug'
+    | '/blog'
+    | '/docs/$'
+    | '/docs/hello'
+  id:
+    | '__root__'
+    | '/'
+    | '/_deprecated'
+    | '/about'
+    | '/rss.xml'
+    | '/sitemap.xml'
+    | '/timeline'
+    | '/_deprecated/markdown-page'
+    | '/_deprecated/my-first-markdown'
+    | '/_deprecated/my-first-page'
+    | '/blog/$slug'
+    | '/blog/'
+    | '/_deprecated/docs/$'
+    | '/_deprecated/docs/hello'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DeprecatedRoute: typeof DeprecatedRouteWithChildren
   AboutRoute: typeof AboutRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TimelineRoute: typeof TimelineRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
 }
@@ -86,6 +197,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_deprecated': {
+      id: '/_deprecated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof DeprecatedRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -102,6 +220,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RssDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/timeline': {
+      id: '/timeline'
+      path: '/timeline'
+      fullPath: '/timeline'
+      preLoaderRoute: typeof TimelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_deprecated/markdown-page': {
+      id: '/_deprecated/markdown-page'
+      path: '/markdown-page'
+      fullPath: '/markdown-page'
+      preLoaderRoute: typeof DeprecatedMarkdownPageRouteImport
+      parentRoute: typeof DeprecatedRoute
+    }
+    '/_deprecated/my-first-markdown': {
+      id: '/_deprecated/my-first-markdown'
+      path: '/my-first-markdown'
+      fullPath: '/my-first-markdown'
+      preLoaderRoute: typeof DeprecatedMyFirstMarkdownRouteImport
+      parentRoute: typeof DeprecatedRoute
+    }
+    '/_deprecated/my-first-page': {
+      id: '/_deprecated/my-first-page'
+      path: '/my-first-page'
+      fullPath: '/my-first-page'
+      preLoaderRoute: typeof DeprecatedMyFirstPageRouteImport
+      parentRoute: typeof DeprecatedRoute
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -116,13 +269,50 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_deprecated/docs/$': {
+      id: '/_deprecated/docs/$'
+      path: '/docs/$'
+      fullPath: '/docs/$'
+      preLoaderRoute: typeof DeprecatedDocsSplatRouteImport
+      parentRoute: typeof DeprecatedRoute
+    }
+    '/_deprecated/docs/hello': {
+      id: '/_deprecated/docs/hello'
+      path: '/docs/hello'
+      fullPath: '/docs/hello'
+      preLoaderRoute: typeof DeprecatedDocsHelloRouteImport
+      parentRoute: typeof DeprecatedRoute
+    }
   }
 }
 
+interface DeprecatedRouteChildren {
+  DeprecatedMarkdownPageRoute: typeof DeprecatedMarkdownPageRoute
+  DeprecatedMyFirstMarkdownRoute: typeof DeprecatedMyFirstMarkdownRoute
+  DeprecatedMyFirstPageRoute: typeof DeprecatedMyFirstPageRoute
+  DeprecatedDocsSplatRoute: typeof DeprecatedDocsSplatRoute
+  DeprecatedDocsHelloRoute: typeof DeprecatedDocsHelloRoute
+}
+
+const DeprecatedRouteChildren: DeprecatedRouteChildren = {
+  DeprecatedMarkdownPageRoute: DeprecatedMarkdownPageRoute,
+  DeprecatedMyFirstMarkdownRoute: DeprecatedMyFirstMarkdownRoute,
+  DeprecatedMyFirstPageRoute: DeprecatedMyFirstPageRoute,
+  DeprecatedDocsSplatRoute: DeprecatedDocsSplatRoute,
+  DeprecatedDocsHelloRoute: DeprecatedDocsHelloRoute,
+}
+
+const DeprecatedRouteWithChildren = DeprecatedRoute._addFileChildren(
+  DeprecatedRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DeprecatedRoute: DeprecatedRouteWithChildren,
   AboutRoute: AboutRoute,
   RssDotxmlRoute: RssDotxmlRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TimelineRoute: TimelineRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
 }

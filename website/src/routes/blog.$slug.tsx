@@ -1,8 +1,9 @@
-import { createFileRoute, notFound } from '@tanstack/react-router'
+import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { Markdown } from '#/components/Markdown'
+import { Page } from '#/components/Page'
 import { TagBadge } from '#/components/TagBadge'
 import { formatDate, getPost } from '#/lib/content'
-import { SITE_TITLE, SITE_URL } from '#/lib/site'
+import { pageHead } from '#/lib/seo'
 
 export const Route = createFileRoute('/blog/$slug')({
   loader: ({ params }) => {
@@ -10,21 +11,40 @@ export const Route = createFileRoute('/blog/$slug')({
     if (!post) throw notFound()
     return post
   },
-  head: ({ loaderData, params }) => ({
-    links: [{ rel: 'canonical', href: `${SITE_URL}/blog/${params.slug}` }],
-    meta: [
-      { title: `${loaderData?.title ?? 'Post'} | ${SITE_TITLE}` },
-      { name: 'description', content: loaderData?.description ?? '' },
-    ],
-  }),
+  head: ({ loaderData, params }) =>
+    pageHead({
+      title: loaderData?.title ?? 'Post not found',
+      description: loaderData?.description ?? '',
+      path: `/blog/${params.slug}`,
+      type: 'article',
+    }),
+  notFoundComponent: MissingPost,
   component: BlogPost,
 })
+
+function MissingPost() {
+  const { slug } = Route.useParams()
+
+  return (
+    <Page>
+      <h1 className="mt-0 mb-3 text-3xl font-semibold tracking-tight">
+        Post not found
+      </h1>
+      <p className="text-[var(--muted)]">
+        There is no post named {slug}.{' '}
+        <Link to="/blog" search={{ tag: undefined }}>
+          Back to the blog
+        </Link>
+      </p>
+    </Page>
+  )
+}
 
 function BlogPost() {
   const post = Route.useLoaderData()
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-5 sm:py-14">
+    <Page>
       <article>
         <p className="m-0 text-sm text-[var(--muted)]">
           <time dateTime={post.published}>{formatDate(post.published)}</time>
@@ -41,6 +61,6 @@ function BlogPost() {
         ) : null}
         <Markdown content={post.content} />
       </article>
-    </main>
+    </Page>
   )
 }

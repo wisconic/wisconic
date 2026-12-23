@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://wisconic-git.vercel.app/sitemap.xml

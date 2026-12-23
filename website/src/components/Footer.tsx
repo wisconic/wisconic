@@ -3,11 +3,11 @@ import { SITE_TITLE } from '#/lib/site'
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-[var(--line)]">
-      <div className="mx-auto flex w-full max-w-2xl items-center justify-between gap-3 px-4 py-5 pr-16 text-sm text-[var(--muted)] sm:px-5 sm:py-6 sm:pr-5">
+      <div className="mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-3 px-4 py-5 text-sm text-[var(--muted)] sm:px-5 sm:py-6">
         <p className="m-0">
           © {new Date().getFullYear()} {SITE_TITLE}
         </p>
-        <p className="m-0 flex items-center gap-3">
+        <p className="m-0 flex flex-wrap items-center gap-3">
           <a className="inline-flex items-center" href="https://github.com/wisconic">
             GitHub
           </a>

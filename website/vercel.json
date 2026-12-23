@@ -6,6 +6,7 @@
     { "source": "/docs/:path*", "destination": "/", "permanent": false },
     { "source": "/markdown-page", "destination": "/", "permanent": false },
     { "source": "/my-first-markdown", "destination": "/", "permanent": false },
-    { "source": "/my-first-page", "destination": "/", "permanent": false }
+    { "source": "/my-first-page", "destination": "/", "permanent": false },
+    { "source": "/timeline", "destination": "/blog/overhaul", "permanent": true }
   ]
 }

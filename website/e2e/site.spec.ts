@@ -1,0 +1,114 @@
+import { expect, test } from '@playwright/test'
+
+test('home, about, and blog render', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'wisconic' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Timeline' })).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'Tour' })).toHaveCount(0)
+
+  await page.goto('/about')
+  await expect(page.getByRole('heading', { name: 'About' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Tour' })).toHaveCount(0)
+
+  await page.goto('/blog')
+  await expect(page.getByRole('heading', { name: 'Blog' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Tour' })).toHaveCount(0)
+
+  await page.goto('/timeline')
+  await expect(page).toHaveURL(/\/blog\/overhaul$/)
+  await expect(page.getByRole('heading', { name: 'Overhaul' })).toBeVisible()
+  await expect(
+    page.getByText('Replace the Docusaurus starter with Markdown on TanStack Start.'),
+  ).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Tour' })).toHaveCount(0)
+})
+
+test('tag filtering keeps matching posts and can show an empty state', async ({
+  page,
+}) => {
+  await page.goto('/blog')
+  await expect(page.getByRole('link', { name: 'finished' }).first()).toBeVisible()
+
+  await page.goto('/blog?tag=underconstruction')
+  await expect(
+    page.getByText('Drafts. Unfinished, and subject to edit without warning.'),
+  ).toBeVisible()
+  await expect(
+    page.getByRole('link', { name: 'under construction' }).first(),
+  ).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
+
+  await page.goto('/blog?tag=slop')
+  await expect(page.getByText('Beware of un-proofed AI slop.')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
+
+  await page.goto('/blog?tag=finished')
+  await expect(page.getByText('Finished. Left as written.')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'finished' }).first()).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Overhaul' })).toHaveCount(0)
+  await expect(
+    page.getByText(
+      'No posts in this pile yet. Try TkDodo, Tanner Linsley, or TanStack.',
+    ),
+  ).toBeVisible()
+  await expect(page.getByRole('link', { name: 'TkDodo' })).toHaveAttribute(
+    'href',
+    'https://tkdodo.eu/blog',
+  )
+  await expect(page.getByRole('link', { name: 'Tanner Linsley' })).toHaveAttribute(
+    'href',
+    'https://tannerlinsley.com/',
+  )
+  await expect(page.getByRole('link', { name: 'TanStack' })).toHaveAttribute(
+    'href',
+    'https://tanstack.com/blog',
+  )
+
+  await page.goto('/blog?tag=not-a-tag')
+  await expect(page.getByRole('heading', { name: 'Blog' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
+})
+
+test('missing posts return the not-found page', async ({ page }) => {
+  const response = await page.goto('/blog/does-not-exist')
+  expect(response?.status()).toBe(404)
+  await expect(page.getByRole('heading', { name: 'Post not found' })).toBeVisible()
+})
+
+test('removed tour URL returns the not-found page', async ({ page }) => {
+  const response = await page.goto('/tour')
+  expect(response?.status()).toBe(404)
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
+})
+
+test('old Docusaurus URLs redirect', async ({ page }) => {
+  await page.goto('/docs/hello')
+  await expect(page).toHaveURL(/\/about$/)
+
+  await page.goto('/docs/intro')
+  await expect(page).toHaveURL(/\/$/)
+
+  await page.goto('/markdown-page')
+  await expect(page).toHaveURL(/\/$/)
+
+  await page.goto('/my-first-markdown')
+  await expect(page).toHaveURL(/\/$/)
+
+  await page.goto('/my-first-page')
+  await expect(page).toHaveURL(/\/$/)
+})
+
+test('rss and sitemap are published', async ({ request }) => {
+  const rss = await request.get('/rss.xml')
+  expect(rss.ok()).toBeTruthy()
+  expect(rss.headers()['content-type']).toContain('application/rss+xml')
+  expect(await rss.text()).toContain('<title>Overhaul</title>')
+
+  const sitemap = await request.get('/sitemap.xml')
+  expect(sitemap.ok()).toBeTruthy()
+  const sitemapXml = await sitemap.text()
+  expect(sitemapXml).toContain('/blog/overhaul')
+  expect(sitemapXml).not.toContain('/tour')
+})

@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { getPosts } from '#/lib/content'
+import { absoluteUrl } from '#/lib/seo'
 import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '#/lib/site'
 
 function escapeXml(value: string) {
@@ -16,7 +17,7 @@ export const Route = createFileRoute('/rss.xml')({
       GET: () => {
         const items = getPosts()
           .map((post) => {
-            const url = `${SITE_URL}/blog/${post.slug}`
+            const url = absoluteUrl(`/blog/${post.slug}`)
             return `<item><title>${escapeXml(post.title)}</title><description>${escapeXml(post.description)}</description><link>${url}</link><guid>${url}</guid><pubDate>${new Date(`${post.published}T00:00:00Z`).toUTCString()}</pubDate></item>`
           })
           .join('')

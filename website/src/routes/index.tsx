@@ -1,29 +1,28 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
+import { Page } from '#/components/Page'
+import { PostList } from '#/components/PostList'
 import { TagBadge } from '#/components/TagBadge'
-import { formatDate, getPosts } from '#/lib/content'
+import { getPosts } from '#/lib/content'
+import { pageHead } from '#/lib/seo'
 import { SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '#/lib/site'
 import { POST_TAGS } from '#/lib/tags'
 
 export const Route = createFileRoute('/')({
-  head: () => ({
-    meta: [
-      { title: SITE_TITLE },
-      { name: 'description', content: SITE_DESCRIPTION },
-    ],
-  }),
+  loader: () => getPosts(),
+  head: () =>
+    pageHead({
+      title: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      path: '/',
+    }),
   component: Home,
 })
 
 function Home() {
-  const posts = getPosts()
+  const posts = Route.useLoaderData()
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-5 sm:py-14">
-      <p className="tag-row mb-4">
-        {POST_TAGS.map((tag) => (
-          <TagBadge key={tag.id} tag={tag.id} />
-        ))}
-      </p>
+    <Page>
       <p className="m-0 text-sm uppercase tracking-[0.18em] text-[var(--muted)]">
         Coming soon-ish
       </p>
@@ -41,30 +40,13 @@ function Home() {
 
       <section className="mt-10">
         <h2 className="mt-0 mb-3 text-xl font-semibold">Latest posts</h2>
-        <ul className="m-0 list-none space-y-3 p-0 sm:space-y-4">
-          {posts.map((post) => (
-            <li
-              key={post.slug}
-              className="rounded-2xl border border-[var(--line)] bg-[var(--card)] p-3 sm:p-4"
-            >
-              <Link
-                to="/blog/$slug"
-                params={{ slug: post.slug }}
-                className="text-lg font-semibold text-[var(--ink)] no-underline"
-              >
-                {post.title}
-              </Link>
-              <p className="mt-1 mb-2 text-[var(--muted)]">{post.description}</p>
-              <time
-                className="block text-sm text-[var(--muted)]"
-                dateTime={post.published}
-              >
-                {formatDate(post.published)}
-              </time>
-            </li>
+        <p className="tag-row mb-4">
+          {POST_TAGS.map((tag) => (
+            <TagBadge key={tag.id} tag={tag.id} />
           ))}
-        </ul>
+        </p>
+        <PostList posts={posts} />
       </section>
-    </main>
+    </Page>
   )
 }

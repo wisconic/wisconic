@@ -3,11 +3,14 @@ import {
   Link,
   Scripts,
   createRootRoute,
+  useRouter,
 } from '@tanstack/react-router'
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
 import { TanStackDevtools } from '@tanstack/react-devtools'
 import { Footer } from '#/components/Footer'
 import { Header } from '#/components/Header'
+import { Page } from '#/components/Page'
+import { pageHead } from '#/lib/seo'
 import { SITE_DESCRIPTION, SITE_TITLE } from '#/lib/site'
 
 import appCss from '../styles.css?url'
@@ -15,32 +18,66 @@ import appCss from '../styles.css?url'
 const THEME_INIT_SCRIPT = `(function(){try{var dark=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light';}catch(e){}})();`
 
 export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: SITE_TITLE },
-      { name: 'description', content: SITE_DESCRIPTION },
-    ],
-    links: [
-      { rel: 'icon', href: '/favicon.svg' },
-      { rel: 'stylesheet', href: appCss },
-      { rel: 'alternate', type: 'application/rss+xml', href: '/rss.xml' },
-    ],
-  }),
+  head: () => {
+    const page = pageHead({
+      title: SITE_TITLE,
+      description: SITE_DESCRIPTION,
+      path: '/',
+    })
+
+    return {
+      meta: [
+        { charSet: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { name: 'theme-color', content: '#1f6b3a' },
+        ...page.meta,
+      ],
+      links: [
+        { rel: 'icon', href: '/favicon.svg' },
+        { rel: 'stylesheet', href: appCss },
+        { rel: 'alternate', type: 'application/rss+xml', href: '/rss.xml' },
+        ...page.links,
+      ],
+    }
+  },
   notFoundComponent: NotFound,
+  errorComponent: RootError,
   shellComponent: RootDocument,
 })
 
 function NotFound() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-5 sm:py-16">
+    <Page>
       <h1 className="m-0 text-3xl font-semibold">Page not found</h1>
       <p className="mt-3 text-[var(--muted)]">
         That URL is not on this site.{' '}
         <Link to="/">Go home</Link>
       </p>
-    </main>
+    </Page>
+  )
+}
+
+function RootError({ error }: { error: unknown }) {
+  const router = useRouter()
+
+  return (
+    <Page>
+      <h1 className="m-0 text-3xl font-semibold">Something went wrong</h1>
+      <p className="mt-3 text-[var(--muted)]">
+        {error instanceof Error ? error.message : 'The page could not be loaded.'}
+      </p>
+      <p className="mt-4">
+        <button
+          type="button"
+          className="menu-button"
+          onClick={() => {
+            void router.invalidate()
+          }}
+        >
+          Try again
+        </button>
+      </p>
+    </Page>
   )
 }
 
@@ -52,6 +89,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="flex min-h-dvh flex-col antialiased">
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
         <Header />
         {children}
         <Footer />
