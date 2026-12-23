@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f4efe4;
+  --ink: #1d2a1f;
+  --muted: #5b675c;
+  --line: rgba(29, 42, 31, 0.12);
+  --accent: #1f6b3a;
+  --card: rgba(255, 252, 246, 0.78);
+}
+
+:root.dark {
+  --bg: #121712;
+  --ink: #e7efe4;
+  --muted: #a8b5a6;
+  --line: rgba(231, 239, 228, 0.12);
+  --accent: #8dcb7a;
+  --card: rgba(22, 30, 22, 0.82);
+}
+
+html,
+body {
+  min-height: 100dvh;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  color: var(--ink);
+  background: var(--bg);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+footer {
+  margin-top: auto;
+}
+
+a {
+  color: var(--accent);
+}
+
+.nav-link {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--ink);
+}
+
+.markdown-renderer {
+  line-height: 1.7;
+}
+
+.markdown-renderer > :first-child {
+  margin-top: 0;
+}
+
+.markdown-renderer h1,
+.markdown-renderer h2,
+.markdown-renderer h3 {
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.markdown-renderer p,
+.markdown-renderer ul,
+.markdown-renderer ol,
+.markdown-renderer blockquote,
+.markdown-renderer pre,
+.markdown-renderer table {
+  margin: 1rem 0;
+}
+
+.markdown-renderer ul,
+.markdown-renderer ol {
+  padding-left: 1.25rem;
+}
+
+.markdown-renderer ul {
+  list-style: disc;
+}
+
+.markdown-renderer ol {
+  list-style: decimal;
+}
+
+.markdown-renderer blockquote {
+  margin-left: 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+
+.markdown-renderer :not(pre) > code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  background: color-mix(in oklab, var(--card) 70%, var(--line));
+  border-radius: 0.35rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.markdown-renderer pre.tm-code {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.9rem 1rem;
+}
+
+.markdown-renderer .heading-anchor,
+.markdown-renderer a.heading-anchor {
+  margin-left: 0.35rem;
+  text-decoration: none;
+  opacity: 0.45;
+}

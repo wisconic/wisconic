@@ -1,6 +1,38 @@
-Nic from Wisconsin (aka wisconic)
+# wisconic
 
-- 🧀 Proud Cheesehead
-- 🦌 Bucks in 6
-- ⚾️ Roll Out the Barrel
-- 🦡 Jump Around
+Personal site for Nic Lehman.
+
+Markdown lives in `content/`. TanStack Start renders it on the server.
+
+## Develop
+
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+## Add a post
+
+Create `content/blog/my-post.md`:
+
+```md
+---
+title: My post
+description: One sentence about it.
+published: '2026-12-22'
+---
+
+Write here.
+```
+
+The slug is the filename. Pages work the same way under `content/pages`.
+
+## Build
+
+```bash
+npm run build
+```
+
+Vercel detects TanStack Start from `vercel.json` and deploys Nitro output.
