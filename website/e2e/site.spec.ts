@@ -3,9 +3,15 @@ import { expect, test } from '@playwright/test'
 test('home, about, and blog render', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'wisconic' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Blogs I keep open' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Timeline' })).toHaveCount(0)
   await expect(page.getByRole('link', { name: 'Tour' })).toHaveCount(0)
+
+  await expect(page.getByRole('link', { name: 'Blogs I keep open' })).toBeVisible()
+  await expect(
+    page.locator('a[href="/blog/blogs-i-keep-open"], a[href="/blog/overhaul"]').nth(0),
+  ).toHaveAttribute('href', '/blog/blogs-i-keep-open')
 
   await page.goto('/about')
   await expect(page.getByRole('heading', { name: 'About' })).toBeVisible()
@@ -13,6 +19,7 @@ test('home, about, and blog render', async ({ page }) => {
 
   await page.goto('/blog')
   await expect(page.getByRole('heading', { name: 'Blog' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Blogs I keep open' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Tour' })).toHaveCount(0)
 
@@ -29,7 +36,7 @@ test('tag filtering keeps matching posts and can show an empty state', async ({
   page,
 }) => {
   await page.goto('/blog')
-  await expect(page.getByRole('link', { name: 'finished' }).first()).toBeVisible()
+  await expect(page.getByRole('link', { name: 'under construction' }).first()).toBeVisible()
 
   await page.goto('/blog?tag=underconstruction')
   await expect(
@@ -39,20 +46,40 @@ test('tag filtering keeps matching posts and can show an empty state', async ({
     page.getByRole('link', { name: 'under construction' }).first(),
   ).toBeVisible()
   await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Blogs I keep open' })).toHaveCount(0)
 
   await page.goto('/blog?tag=slop')
   await expect(page.getByText('Beware of un-proofed AI slop.')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
 
   await page.goto('/blog?tag=finished')
-  await expect(page.getByText('Finished. Left as written.')).toBeVisible()
-  await expect(page.getByRole('link', { name: 'finished' }).first()).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Overhaul' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Blog' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Blogs I keep open' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
+
+  await page.goto('/blog?tag=not-a-tag')
+  await expect(page.getByRole('heading', { name: 'Blog' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
+})
+
+test('blog defaults to newest first and can sort oldest first', async ({
+  page,
+}) => {
+  await page.goto('/blog')
   await expect(
-    page.getByText(
-      'No posts in this pile yet. Try TkDodo, Tanner Linsley, or TanStack.',
-    ),
-  ).toBeVisible()
+    page.locator('a[href="/blog/blogs-i-keep-open"], a[href="/blog/overhaul"]').nth(0),
+  ).toHaveAttribute('href', '/blog/blogs-i-keep-open')
+
+  await page.getByRole('link', { name: 'oldest' }).click()
+  await expect(page).toHaveURL(/sort=oldest/)
+  await expect(
+    page.locator('a[href="/blog/blogs-i-keep-open"], a[href="/blog/overhaul"]').nth(0),
+  ).toHaveAttribute('href', '/blog/overhaul')
+})
+
+test('the reading list post links the blogs it names', async ({ page }) => {
+  await page.goto('/blog/blogs-i-keep-open')
+  await expect(page.getByRole('heading', { name: 'Blogs I keep open' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'TkDodo' })).toHaveAttribute(
     'href',
     'https://tkdodo.eu/blog',
@@ -65,10 +92,6 @@ test('tag filtering keeps matching posts and can show an empty state', async ({
     'href',
     'https://tanstack.com/blog',
   )
-
-  await page.goto('/blog?tag=not-a-tag')
-  await expect(page.getByRole('heading', { name: 'Blog' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Overhaul' })).toBeVisible()
 })
 
 test('missing posts return the not-found page', async ({ page }) => {
@@ -104,11 +127,14 @@ test('rss and sitemap are published', async ({ request }) => {
   const rss = await request.get('/rss.xml')
   expect(rss.ok()).toBeTruthy()
   expect(rss.headers()['content-type']).toContain('application/rss+xml')
-  expect(await rss.text()).toContain('<title>Overhaul</title>')
+  const rssXml = await rss.text()
+  expect(rssXml).toContain('<title>Blogs I keep open</title>')
+  expect(rssXml).toContain('<title>Overhaul</title>')
 
   const sitemap = await request.get('/sitemap.xml')
   expect(sitemap.ok()).toBeTruthy()
   const sitemapXml = await sitemap.text()
+  expect(sitemapXml).toContain('/blog/blogs-i-keep-open')
   expect(sitemapXml).toContain('/blog/overhaul')
   expect(sitemapXml).not.toContain('/tour')
 })

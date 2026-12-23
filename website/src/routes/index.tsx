@@ -1,11 +1,9 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { Page } from '#/components/Page'
 import { PostList } from '#/components/PostList'
-import { TagBadge } from '#/components/TagBadge'
 import { getPosts } from '#/lib/content'
 import { pageHead } from '#/lib/seo'
 import { SITE_DESCRIPTION, SITE_TAGLINE, SITE_TITLE } from '#/lib/site'
-import { POST_TAGS } from '#/lib/tags'
 
 export const Route = createFileRoute('/')({
   loader: () => getPosts(),
@@ -33,11 +31,6 @@ function Home() {
 
       <section className="mt-10 flex flex-col gap-4">
         <h2 className="m-0 text-xl font-semibold">Latest posts</h2>
-        <div className="flex flex-wrap gap-2">
-          {POST_TAGS.map((tag) => (
-            <TagBadge key={tag.id} tag={tag.id} />
-          ))}
-        </div>
         <PostList posts={posts} />
       </section>
     </Page>

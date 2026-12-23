@@ -1,7 +1,7 @@
 import { defineCollection, defineConfig } from '@content-collections/core'
 import { z } from 'zod'
 
-const postTag = z.enum(['underconstruction', 'slop', 'finished'])
+const postTag = z.enum(['underconstruction', 'slop'])
 
 const pages = defineCollection({
   name: 'pages',

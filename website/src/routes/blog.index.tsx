@@ -1,24 +1,30 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
-import { Badge } from '@/components/ui/badge'
+import { Link, createFileRoute, stripSearchParams } from '@tanstack/react-router'
 import {
   Empty,
   EmptyDescription,
   EmptyHeader,
   EmptyTitle,
 } from '@/components/ui/empty'
+import { cn } from '@/lib/utils'
 import { Page } from '#/components/Page'
 import { PostList } from '#/components/PostList'
-import { TagBadge } from '#/components/TagBadge'
+import { TagLink } from '#/components/TagLink'
 import { getPosts } from '#/lib/content'
-import { blogSearchSchema } from '#/lib/search'
+import { blogSearchDefaults, blogSearchSchema } from '#/lib/search'
 import { pageHead } from '#/lib/seo'
 import { SITE_DESCRIPTION } from '#/lib/site'
 import { POST_TAGS, getTag } from '#/lib/tags'
 
+const filterLinkClass =
+  'text-sm text-muted-foreground no-underline transition-colors hover:text-foreground'
+
 export const Route = createFileRoute('/blog/')({
   validateSearch: blogSearchSchema,
-  loaderDeps: ({ search }) => ({ tag: search.tag }),
-  loader: ({ deps }) => getPosts(deps.tag),
+  search: {
+    middlewares: [stripSearchParams(blogSearchDefaults)],
+  },
+  loaderDeps: ({ search }) => ({ tag: search.tag, sort: search.sort }),
+  loader: ({ deps }) => getPosts(deps.tag, deps.sort),
   head: ({ match }) => {
     const tag = match.search.tag
     return pageHead({
@@ -31,7 +37,7 @@ export const Route = createFileRoute('/blog/')({
 })
 
 function BlogIndex() {
-  const { tag } = Route.useSearch()
+  const { tag, sort } = Route.useSearch()
   const posts = Route.useLoaderData()
   const activeTag = tag ? getTag(tag) : undefined
 
@@ -41,45 +47,57 @@ function BlogIndex() {
         Blog
       </h1>
       <p className="mt-0 mb-3 text-muted-foreground">
-        {activeTag
-          ? activeTag.blurb
-          : 'Loose notes. Some of them might even be finished.'}
+        {activeTag ? activeTag.blurb : 'Notes, drafts, and the occasional finished piece.'}
       </p>
-      <div className="mb-5 flex flex-wrap gap-2">
-        <Badge
-          variant={tag ? 'outline' : 'default'}
-          render={
-            <Link
-              to="/blog"
-              search={{ tag: undefined }}
-              activeOptions={{ includeSearch: true, explicitUndefined: true }}
-              aria-current={!tag ? 'page' : false}
-            />
-          }
-        >
-          all
-        </Badge>
-        {POST_TAGS.map((item) => (
-          <TagBadge key={item.id} tag={item.id} active={tag === item.id} />
-        ))}
+      <div className="mb-8 flex flex-col gap-3">
+        <nav aria-label="Post tags" className="flex flex-wrap gap-x-4 gap-y-2">
+          <Link
+            to="/blog"
+            search={(prev) => ({ ...prev, tag: undefined })}
+            className={cn(filterLinkClass, !tag && 'text-foreground')}
+            activeOptions={{ includeSearch: true, explicitUndefined: true }}
+            aria-current={!tag ? 'page' : false}
+          >
+            all
+          </Link>
+          {POST_TAGS.map((item) => (
+            <TagLink key={item.id} tag={item.id} active={tag === item.id} />
+          ))}
+        </nav>
+        <nav aria-label="Sort posts" className="flex flex-wrap gap-x-4 gap-y-2">
+          <Link
+            to="/blog"
+            search={(prev) => ({ ...prev, sort: 'newest' })}
+            className={cn(filterLinkClass, sort === 'newest' && 'text-foreground')}
+            aria-current={sort === 'newest' ? 'page' : false}
+          >
+            newest
+          </Link>
+          <Link
+            to="/blog"
+            search={(prev) => ({ ...prev, sort: 'oldest' })}
+            className={cn(filterLinkClass, sort === 'oldest' && 'text-foreground')}
+            aria-current={sort === 'oldest' ? 'page' : false}
+          >
+            oldest
+          </Link>
+        </nav>
       </div>
-      <div className="mt-6 sm:mt-8">
-        {posts.length === 0 && tag ? (
-          <Empty className="items-start p-0 text-left">
-            <EmptyHeader className="items-start">
-              <EmptyTitle>Nothing tagged here yet</EmptyTitle>
-              <EmptyDescription>
-                No posts in this pile yet. Try{' '}
-                <a href="https://tkdodo.eu/blog">TkDodo</a>,{' '}
-                <a href="https://tannerlinsley.com/">Tanner Linsley</a>, or{' '}
-                <a href="https://tanstack.com/blog">TanStack</a>.
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        ) : (
-          <PostList posts={posts} showTags />
-        )}
-      </div>
+      {posts.length === 0 && tag ? (
+        <Empty className="items-start p-0 text-left">
+          <EmptyHeader className="items-start">
+            <EmptyTitle>Nothing tagged here yet</EmptyTitle>
+            <EmptyDescription>
+              No posts in this pile yet. Try{' '}
+              <a href="https://tkdodo.eu/blog">TkDodo</a>,{' '}
+              <a href="https://tannerlinsley.com/">Tanner Linsley</a>, or{' '}
+              <a href="https://tanstack.com/blog">TanStack</a>.
+            </EmptyDescription>
+          </EmptyHeader>
+        </Empty>
+      ) : (
+        <PostList posts={posts} showTags />
+      )}
     </Page>
   )
 }

@@ -13,7 +13,7 @@ import {
   EmptyHeader,
   EmptyTitle,
 } from '@/components/ui/empty'
-import { TagBadge } from '#/components/TagBadge'
+import { TagLink } from '#/components/TagLink'
 import { formatDate } from '#/lib/content'
 import type { PostTag } from '#/lib/tags'
 
@@ -64,9 +64,9 @@ export function PostList({
             </CardHeader>
             {showTags && post.tags.length > 0 ? (
               <CardContent>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-x-3 gap-y-1">
                   {post.tags.map((tag) => (
-                    <TagBadge key={tag} tag={tag} />
+                    <TagLink key={tag} tag={tag} />
                   ))}
                 </div>
               </CardContent>

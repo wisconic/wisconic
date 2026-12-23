@@ -1,7 +1,7 @@
 import { Link, createFileRoute, notFound } from '@tanstack/react-router'
 import { Markdown } from '#/components/Markdown'
 import { Page } from '#/components/Page'
-import { TagBadge } from '#/components/TagBadge'
+import { TagLink } from '#/components/TagLink'
 import { formatDate, getPost } from '#/lib/content'
 import { pageHead } from '#/lib/seo'
 
@@ -32,7 +32,7 @@ function MissingPost() {
       </h1>
       <p className="text-muted-foreground">
         There is no post named {slug}.{' '}
-        <Link to="/blog" search={{ tag: undefined }}>
+        <Link to="/blog" search={{ tag: undefined, sort: 'newest' }}>
           Back to the blog
         </Link>
       </p>
@@ -53,9 +53,9 @@ function BlogPost() {
           {post.title}
         </h1>
         {post.tags.length > 0 ? (
-          <div className="mb-5 flex flex-wrap gap-2">
+          <div className="mb-5 flex flex-wrap gap-x-3 gap-y-1">
             {post.tags.map((tag) => (
-              <TagBadge key={tag} tag={tag} />
+              <TagLink key={tag} tag={tag} />
             ))}
           </div>
         ) : null}

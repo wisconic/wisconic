@@ -44,7 +44,7 @@ function NavLinks({
       </Link>
       <Link
         to="/blog"
-        search={{ tag: undefined }}
+        search={{ tag: undefined, sort: 'newest' }}
         className={navLinkClass}
         activeProps={{ className: cn(navLinkClass, 'text-foreground') }}
         onClick={onNavigate}
