@@ -36,6 +36,8 @@ description: Work on the wisconic personal site. Use when editing website/, Cont
 
 - Load TanStack package skills through Intent in `website/`. Start with `website/AGENTS.md`.
 - Prefer the local `wisconic-site` skill in `.agents/skills/` for repository layout, then the matching TanStack skill for Router, Start, Markdown, Highlight, or Devtools work.
+- For `.github/workflows/`, load `github-actions-hardening`, `github-actions-runtime-upgrade-conventions`, and `github-actions-efficiency` from `.agents/skills/`.
+- For Playwright tests, `playwright-cli` in `.agents/skills/` is available. Run the suite from `website/` with `npm run test:e2e`.
 
 ## Checks
 
