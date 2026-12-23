@@ -4,7 +4,7 @@
 - **Repository:** [wisconic/wisconic](https://github.com/wisconic/wisconic)
 - **Requester:** Nic Lehman (`wisconic`)
 - **Date opened:** 2026-12-22
-- **Status:** Implementation complete locally. Awaiting review, merge, then production cutover.
+- **Status:** Merged and cut over. Production is serving from `website/`.
 - **Production URL:** https://wisconic-git.vercel.app
 - **Vercel project:** `wisconic` (`prj_JEm1zDKbjJk18QrPi4DXfNCdak0t`) on team `nic-lehmans-projects`
 
@@ -113,6 +113,38 @@ Vercel preview for commit `ca5a4ab` failed while project settings still use Node
 
 Production remained HTTP 200 at https://wisconic-git.vercel.app after that failed preview. Existing deployments continue to serve.
 
+## Cutover evidence
+
+Merge:
+
+- Pull request #4 merged at 2026-12-23T05:37:43Z
+- Merge commit: `561d51b9b1077fbbd6428ea70089401cb164781d`
+
+The automatic production deploy of `561d51b` failed on Node 18.x before settings were updated:
+
+- Deployment: https://wisconic-il24266cq-nic-lehmans-projects.vercel.app
+- Production alias stayed on the previous Ready deployment and continued to return HTTP 200
+
+Vercel project `wisconic` was then updated with CLI 69.8.0:
+
+- Root Directory: `website`
+- Framework Preset: TanStack Start
+- Node.js Version: 26.x
+- Source files outside Root Directory: excluded
+
+The failed merge deploy was rebuilt and aliased:
+
+- Deployment: https://wisconic-d4e66ze0f-nic-lehmans-projects.vercel.app
+- Inspect: https://vercel.com/nic-lehmans-projects/wisconic/E7YxKuHrmNSUZvCJ9ZKcrVbod6eP
+- Alias: https://wisconic-git.vercel.app
+- Result: Ready in 16s
+
+Production checks after cutover:
+
+- `/`, `/about`, `/blog`, `/blog/overhaul`: HTTP 200
+- `/rss.xml`: HTTP 200, `application/rss+xml`, item `Overhaul`
+- `/docs/hello`: 308 to `/about`
+
 ## Cutover plan
 
 Root Directory is a Vercel project setting. It applies to every branch, including `main`. Changing it before this move is on `main` would make the next production build look in `website/` while `main` still has the app at the repository root.
@@ -170,13 +202,14 @@ If Vercel has already been updated:
 | 2026-12-22 | Local install, build, and route checks | Home, about, blog, post, tag filter, and RSS succeeded |
 | 2026-12-22 | Pull request opened | https://github.com/wisconic/wisconic/pull/4 |
 | 2026-12-22 | Preview deployment `dpl_7nQs54ewYVjawQhhdRAKAsfw1XPq` | Failed on discontinued Node 18.x; production stayed HTTP 200 |
-| pending | Merge to `main` | Repository layout matches the new Root Directory |
-| pending | Vercel project update | Root Directory `website`, TanStack Start, Node 26.x |
-| pending | Production redeploy and URL checks | Same production alias, site served from `website/` |
+| 2026-12-22 | Merge to `main` | PR #4 merged as `561d51b` |
+| 2026-12-22 | Automatic production deploy of `561d51b` | Failed on Node 18.x; previous production stayed HTTP 200 |
+| 2026-12-22 | Vercel project update | Root Directory `website`, TanStack Start, Node 26.x |
+| 2026-12-22 | Production redeploy `wisconic-d4e66ze0f` | Ready; https://wisconic-git.vercel.app served `/`, `/about`, `/blog`, `/blog/overhaul`, `/rss.xml` |
 
 ## Approval
 
 - Implementation: complete on `move-site-to-website`
-- Review: pending
-- Merge: pending
-- Production cutover: pending merge
+- Review: merged by request
+- Merge: complete, PR #4
+- Production cutover: complete
