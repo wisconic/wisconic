@@ -22,8 +22,8 @@ function AboutPage() {
   const page = Route.useLoaderData()
 
   return (
-    <main className="mx-auto w-full max-w-2xl px-5 py-14">
-      <h1 className="mt-0 mb-6 text-4xl font-semibold tracking-tight">
+    <main className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-5 sm:py-14">
+      <h1 className="mt-0 mb-6 text-3xl font-semibold tracking-tight sm:text-4xl">
         {page.title}
       </h1>
       <Markdown content={page.content} />

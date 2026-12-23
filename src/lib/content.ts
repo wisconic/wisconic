@@ -1,11 +1,14 @@
 import { allPages, allPosts } from 'content-collections'
+import type { PostTag } from '#/lib/tags'
 
 export function getPage(slug: string) {
   return allPages.find((page) => page.slug === slug)
 }
 
-export function getPosts() {
-  return [...allPosts].sort((a, b) => b.published.localeCompare(a.published))
+export function getPosts(tag?: PostTag) {
+  return [...allPosts]
+    .filter((post) => (tag ? post.tags.includes(tag) : true))
+    .sort((a, b) => b.published.localeCompare(a.published))
 }
 
 export function getPost(slug: string) {

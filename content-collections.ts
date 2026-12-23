@@ -1,6 +1,8 @@
 import { defineCollection, defineConfig } from '@content-collections/core'
 import { z } from 'zod'
 
+const postTag = z.enum(['underconstruction', 'slop'])
+
 const pages = defineCollection({
   name: 'pages',
   directory: 'content/pages',
@@ -24,6 +26,7 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     published: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    tags: z.array(postTag).default([]),
     content: z.string(),
   }),
   transform: (document) => ({

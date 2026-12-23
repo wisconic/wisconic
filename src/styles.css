@@ -40,13 +40,128 @@ a {
   color: var(--accent);
 }
 
+.site-header {
+  overflow: visible;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+}
+
+.menu-button {
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  padding: 0.4rem 0.8rem;
+  anchor-name: --menu-button;
+}
+
+.menu-button:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.site-menu {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.25rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(16rem, calc(100dvw - 2rem));
+  margin: 0.5rem 0 0;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--bg);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  list-style: none;
+}
+
+.site-menu li {
+  margin: 0;
+}
+
+.site-menu .nav-link {
+  display: block;
+  padding: 0.7rem 0.8rem;
+}
+
 .nav-link {
   color: var(--muted);
   text-decoration: none;
+  padding: 0.35rem 0;
 }
 
 .nav-link:hover,
 .nav-link.is-active {
+  color: var(--ink);
+}
+
+.nav-link.is-active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+@media (width >= 40rem) {
+  .menu-button {
+    display: none;
+  }
+
+  .site-menu,
+  .site-menu[popover] {
+    position: static;
+    display: flex !important;
+    align-items: center;
+    gap: 1rem;
+    inline-size: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .site-menu .nav-link {
+    display: inline;
+    padding: 0.35rem 0;
+  }
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.tag-badge:hover,
+.tag-badge.is-active {
+  border-color: var(--accent);
   color: var(--ink);
 }
 

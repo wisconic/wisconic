@@ -34,7 +34,7 @@ export const Route = createRootRoute({
 
 function NotFound() {
   return (
-    <main className="mx-auto w-full max-w-2xl px-5 py-16">
+    <main className="mx-auto w-full max-w-2xl px-4 py-10 sm:px-5 sm:py-16">
       <h1 className="m-0 text-3xl font-semibold">Page not found</h1>
       <p className="mt-3 text-[var(--muted)]">
         That URL is not on this site.{' '}
@@ -51,7 +51,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <HeadContent />
       </head>
-      <body className="flex min-h-screen flex-col antialiased">
+      <body className="flex min-h-dvh flex-col antialiased">
         <Header />
         {children}
         <Footer />

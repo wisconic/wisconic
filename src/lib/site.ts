@@ -1,5 +1,5 @@
-export const SITE_TITLE = 'Nic Lehman'
-export const SITE_TAGLINE = 'Software engineer from Wisconsin'
+export const SITE_TITLE = 'wisconic'
+export const SITE_TAGLINE = 'A personal site, eventually.'
 export const SITE_DESCRIPTION =
-  'Personal site for Nic Lehman. Markdown pages, server-rendered with TanStack Start.'
+  'A small site in progress. Markdown, TanStack Start, and a folding chair.'
 export const SITE_URL = 'https://wisconic-git.vercel.app'

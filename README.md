@@ -1,6 +1,6 @@
 # wisconic
 
-Personal site for Nic Lehman.
+A personal site, eventually.
 
 Markdown lives in `content/`. TanStack Start renders it on the server.
 
@@ -22,6 +22,9 @@ Create `content/blog/my-post.md`:
 title: My post
 description: One sentence about it.
 published: '2026-12-22'
+tags:
+  - underconstruction
+  - slop
 ---
 
 Write here.
