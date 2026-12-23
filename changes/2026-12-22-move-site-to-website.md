@@ -21,7 +21,7 @@ In scope:
 - Move the tracked site files from the repository root into `website/`
 - Leave the root profile `README.md` unchanged
 - Add `website/README.md` with local install, dev, and content paths
-- After merge: set Vercel Root Directory to `website`, framework to TanStack Start, Node.js to 24.x, then redeploy and verify production
+- After merge: set Vercel Root Directory to `website`, framework to TanStack Start, Node.js to 26.x, then redeploy and verify production
 
 Out of scope:
 
@@ -54,6 +54,8 @@ Vercel project `wisconic`:
 Production check at baseline: `https://wisconic-git.vercel.app` returned HTTP 200 with title `wisconic`.
 
 The live site currently deploys because `vercel.json` sets the TanStack Start framework on each deployment. The dashboard preset is still the old Docusaurus value.
+
+Vercel currently supports Node.js 22.x, 24.x, and 26.x. Node.js 26.x is the default for new projects. Node.js 18.x is discontinued for new deployments. Existing production deployments keep serving.
 
 ## Implementation
 
@@ -99,6 +101,18 @@ Performed from `website/` on Node 24.21.0:
    - `/blog/overhaul`
    - `/rss.xml` (`application/rss+xml`, channel title `wisconic`, item `Overhaul`)
 
+## Preview deployment evidence
+
+Pull request: https://github.com/wisconic/wisconic/pull/4
+
+Vercel preview for commit `ca5a4ab` failed while project settings still use Node 18.x and Root Directory `.`:
+
+- Deployment: `dpl_7nQs54ewYVjawQhhdRAKAsfw1XPq`
+- URL: https://wisconic-nuxz9fm21-nic-lehmans-projects.vercel.app
+- Log: `Found invalid or discontinued Node.js Version: "18.x". Please set Node.js Version to 26.x in your Project Settings to use Node.js 26.`
+
+Production remained HTTP 200 at https://wisconic-git.vercel.app after that failed preview. Existing deployments continue to serve.
+
 ## Cutover plan
 
 Root Directory is a Vercel project setting. It applies to every branch, including `main`. Changing it before this move is on `main` would make the next production build look in `website/` while `main` still has the app at the repository root.
@@ -111,14 +125,17 @@ Order:
 2. Immediately update the existing Vercel project `wisconic`. Do not create a new project. Keep https://wisconic-git.vercel.app.
 
 ```bash
-vercel project update wisconic --root-directory website --framework tanstack-start --node-version 24.x --scope nic-lehmans-projects
+vercel project update wisconic --root-directory website --framework tanstack-start --node-version 26.x --scope nic-lehmans-projects
 ```
 
 3. Confirm project settings:
    - Root Directory: `website`
    - Framework Preset: TanStack Start
-   - Node.js Version: 24.x
+   - Node.js Version: 26.x
    - Include source files outside the Root Directory: off
+
+Node 26.x is the cutover target because Vercel rejected the current 18.x setting and 26.x is the current default. `website/package.json` already allows Node `>=22`, which Vercel maps to 26.x.
+
 4. Redeploy production from `main`.
 5. Verify:
    - https://wisconic-git.vercel.app
@@ -127,7 +144,7 @@ vercel project update wisconic --root-directory website --framework tanstack-sta
    - https://wisconic-git.vercel.app/blog/overhaul
    - https://wisconic-git.vercel.app/rss.xml
 
-Until step 2, preview deployments for this branch are expected to fail because Vercel still builds from `.`.
+Until step 2, preview deployments for this branch fail because the project still uses Node 18.x, and they would also fail after a Node-only update because Vercel still builds from `.`.
 
 Do not push unrelated commits to `main` between the merge and the Vercel settings update. The last successful production deployment stays live until a new production deployment succeeds.
 
@@ -151,9 +168,10 @@ If Vercel has already been updated:
 | 2026-12-22 | Pre-change baseline recorded | Vercel Root Directory `.`, Docusaurus preset, Node 18.x; production HTTP 200 |
 | 2026-12-22 | Site files moved into `website/` | Root `README.md` unchanged |
 | 2026-12-22 | Local install, build, and route checks | Home, about, blog, post, tag filter, and RSS succeeded |
-| 2026-12-22 | Pull request opened | Vercel settings left unchanged pending merge |
+| 2026-12-22 | Pull request opened | https://github.com/wisconic/wisconic/pull/4 |
+| 2026-12-22 | Preview deployment `dpl_7nQs54ewYVjawQhhdRAKAsfw1XPq` | Failed on discontinued Node 18.x; production stayed HTTP 200 |
 | pending | Merge to `main` | Repository layout matches the new Root Directory |
-| pending | Vercel project update | Root Directory `website`, TanStack Start, Node 24.x |
+| pending | Vercel project update | Root Directory `website`, TanStack Start, Node 26.x |
 | pending | Production redeploy and URL checks | Same production alias, site served from `website/` |
 
 ## Approval
