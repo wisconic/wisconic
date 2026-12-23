@@ -2,24 +2,22 @@
   "name": "wisconic",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": ">=22"
-  },
-  "intent": {
-    "skills": [
-      "@tanstack/*"
-    ]
-  },
   "imports": {
     "#/*": "./src/*"
   },
   "scripts": {
-    "dev": "vite dev --port 3000",
-    "generate-routes": "vite build",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "vp dev --port 3000",
+    "generate-routes": "vp build",
+    "build": "vp build",
+    "preview": "vp preview",
     "start": "node .output/server/index.mjs",
     "typecheck": "tsc --noEmit",
+    "check": "vp check",
+    "fmt": "vp fmt",
+    "lint": "vp lint",
+    "test": "vp test",
+    "test:unit": "vp test --project unit",
+    "test:browser": "vp test --project browser",
     "test:e2e": "playwright test",
     "intent": "intent"
   },
@@ -55,14 +53,29 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.1",
+    "@vitest/browser-playwright": "^5.1.2",
+    "playwright": "^1.66.1",
     "typescript": "^6.0.2",
-    "vite": "^8.0.0",
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+    "vite-plus": "1.11.1",
+    "vitest-browser-react": "^2.3.0",
     "zod": "^4.6.7"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild",
       "lightningcss"
+    ]
+  },
+  "intent": {
+    "skills": [
+      "@tanstack/*"
     ]
   }
 }

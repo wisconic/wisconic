@@ -1,47 +1,45 @@
-import { Link, createFileRoute, notFound } from '@tanstack/react-router'
-import { Markdown } from '#/components/Markdown'
-import { Page } from '#/components/Page'
-import { TagBadge } from '#/components/TagBadge'
-import { formatDate, getPost } from '#/lib/content'
-import { pageHead } from '#/lib/seo'
+import { Link, createFileRoute, notFound } from "@tanstack/react-router";
+import { Markdown } from "#/components/Markdown";
+import { Page } from "#/components/Page";
+import { TagBadge } from "#/components/TagBadge";
+import { formatDate, getPost } from "#/lib/content";
+import { pageHead } from "#/lib/seo";
 
-export const Route = createFileRoute('/blog/$slug')({
+export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
-    const post = getPost(params.slug)
-    if (!post) throw notFound()
-    return post
+    const post = getPost(params.slug);
+    if (!post) throw notFound();
+    return post;
   },
   head: ({ loaderData, params }) =>
     pageHead({
-      title: loaderData?.title ?? 'Post not found',
-      description: loaderData?.description ?? '',
+      title: loaderData?.title ?? "Post not found",
+      description: loaderData?.description ?? "",
       path: `/blog/${params.slug}`,
-      type: 'article',
+      type: "article",
     }),
   notFoundComponent: MissingPost,
   component: BlogPost,
-})
+});
 
 function MissingPost() {
-  const { slug } = Route.useParams()
+  const { slug } = Route.useParams();
 
   return (
     <Page>
-      <h1 className="mt-0 mb-3 text-3xl font-semibold tracking-tight">
-        Post not found
-      </h1>
+      <h1 className="mt-0 mb-3 text-3xl font-semibold tracking-tight">Post not found</h1>
       <p className="text-muted-foreground">
-        There is no post named {slug}.{' '}
-        <Link to="/blog" search={{ tag: undefined, sort: 'newest' }}>
+        There is no post named {slug}.{" "}
+        <Link to="/blog" search={{ tag: undefined, sort: "newest" }}>
           Back to the blog
         </Link>
       </p>
     </Page>
-  )
+  );
 }
 
 function BlogPost() {
-  const post = Route.useLoaderData()
+  const post = Route.useLoaderData();
 
   return (
     <Page>
@@ -62,5 +60,5 @@ function BlogPost() {
         <Markdown content={post.content} />
       </article>
     </Page>
-  )
+  );
 }

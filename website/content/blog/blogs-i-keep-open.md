@@ -1,7 +1,7 @@
 ---
 title: Come back to these
 description: TkDodo, Tanner, TanStack.
-published: '2026-12-21'
+published: "2026-12-21"
 ---
 
 [TkDodo](https://tkdodo.eu/blog) writes about React, TypeScript, and the messy middle of frontend work. Practical, specific, and willing to say when a pattern is a bad idea.
